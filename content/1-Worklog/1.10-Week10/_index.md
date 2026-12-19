@@ -1,57 +1,30 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Audit RAG response quality, verify source reference accuracy, and ensure high reliability across edge cases.
+* Enhance the user feedback mechanism, administrative analytics, and system integration error handling.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task                                                                                                                                                                                                    | Start Date | Completion Date | Reference Material              |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ------------------------------- |
+| 2   | - Review RAG response quality across diverse test scenarios (direct legal lookups, situational questions, and out-of-scope queries) <br>                                                               | 11/16/2026 | 11/16/2026      | LegalAI Staging Environment     |
+| 3   | - Verify the accuracy of attached source citations (document names, articles, and clauses) against original legal texts <br>                                                                            | 11/17/2026 | 11/17/2026      | Vietnamese Legal Corpus         |
+| 4   | - Collaborate with teammates to refine the user feedback feature (Like/Dislike ratings and comments) and persist feedback logs for quality tracking <br>                                                | 11/18/2026 | 11/19/2026      | GitHub Repository               |
+| 5   | - Finalize administrative analytics workflows on the Admin Dashboard (total queries, user satisfaction rate, and most-referenced legal documents) <br>                                                  | 11/20/2026 | 11/20/2026      | GitHub Repository               |
+| 6   | - Resolve integration exceptions and edge-case errors (Amazon Bedrock API timeouts, rate-limit handling, and graceful fallback responses when no matching document is found) <br>                        | 11/21/2026 | 11/22/2026      | AWS CloudWatch / System Logs    |
 
 
 ### Week 10 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Ensured high system trustworthiness and transparency: every answer includes verifiable legal citations, and the system gracefully declines out-of-scope queries without fabricating information.
 
-* Successfully created and configured an AWS Free Tier account.
+* Completed the end-to-end user feedback loop and administrative monitoring statistics on the Admin Dashboard.
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Hardened system stability by resolving integration bugs and implementing structured exception handling for cloud API calls.

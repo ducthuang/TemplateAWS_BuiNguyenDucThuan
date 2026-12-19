@@ -1,57 +1,32 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 8 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Review and optimize the core RAG pipeline performance, and research the **Amazon Bedrock** service.
+* Coordinate with the Backend team to configure the AWS deployment environment and establish connectivity with **Qdrant Cloud**.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Task                                                                                                                                                                                                    | Start Date | Completion Date | Reference Material                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ---------------------------------------- |
+| 2   | - Evaluate limitations of the initial RAG pipeline (response latency, context noise on complex queries) and refactor core processing modules <br>                                                       | 11/02/2026 | 11/02/2026      | GitHub Repository                        |
+| 3   | - Research **Amazon Bedrock**: <br>&emsp; + Serverless Foundation Models architecture <br>&emsp; + Enable Model Access and invoke APIs via AWS SDK (`boto3`) <br>                                       | 11/03/2026 | 11/04/2026      | <https://docs.aws.amazon.com/bedrock/>   |
+| 4   | - Benchmark available foundation models on Amazon Bedrock suited to project cost and latency targets (Amazon Titan and Amazon Nova model families) <br>                                                 | 11/05/2026 | 11/05/2026      | AWS Bedrock Console                      |
+| 5   | - Collaborate with Backend teammates to provision the AWS deployment environment and configure IAM Policies for secure Amazon Bedrock invocation <br>                                                   | 11/06/2026 | 11/06/2026      | AWS IAM & Bedrock Docs                   |
+| 6   | - Configure production connectivity from the Backend service to **Qdrant Cloud** (manage API Keys, Cluster URL, and verify query latency) <br>                                                          | 11/07/2026 | 11/08/2026      | Qdrant Cloud Console                     |
 
 
 ### Week 8 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Refactored and streamlined the initial RAG processing code to reduce latency and improve maintainability before migrating to managed cloud AI services.
 
-* Successfully created and configured an AWS Free Tier account.
+* Mastered the architecture and integration workflow of **Amazon Bedrock** using the AWS SDK (`boto3`):
+  * Configured Model Access permissions and IAM Policies adhering to least-privilege security
+  * Selected **Amazon Titan** and **Amazon Nova** models as the optimal balance of Vietnamese comprehension, speed, and cost
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* Successfully established and verified network connectivity between the AWS-hosted Backend environment and **Qdrant Cloud**, preparing the infrastructure for full cloud AI integration[cite: 1, 2].

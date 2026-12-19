@@ -5,40 +5,49 @@ weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
+> Tại đây, mình xin chia sẻ những góc nhìn và trải nghiệm cá nhân sau khoảng thời gian đồng hành cùng chương trình **First Cloud AI Journey (FCAJ)**, hy vọng sẽ đóng góp một phần nhỏ giúp đội ngũ tổ chức hoàn thiện hơn cho các khóa tiếp theo.
 
 ### Đánh giá chung
 
 **1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+Không khí làm việc tại FCAJ rất năng động, cởi mở và không tạo cảm giác gò bó. Các anh chị và các bạn thực tập sinh khác đều rất nhiệt tình, sẵn sàng giải đáp thắc mắc bất cứ khi nào mình gặp vướng mắc trong quá trình làm lab hay chạy dự án. Tuy nhiên, nếu chương trình có thêm các buổi sinh hoạt ngoại khóa hoặc giao lưu giữa các nhóm nhỏ thì sự gắn kết giữa các thành viên sẽ còn tốt hơn nữa.
 
 **2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+Mình rất ấn tượng với cách hướng dẫn của mentor: thay vì chỉ ra lỗi sai ngay lập tức, anh/chị thường đặt câu hỏi gợi mở để mình tự tìm hướng giải quyết và hiểu sâu bản chất vấn đề. Bên cạnh đó, đội ngũ team admin cũng hỗ trợ rất nhanh chóng về mặt thủ tục, tài liệu và lịch trình, giúp mình yên tâm tập trung vào chuyên môn.
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+Các đầu việc và bài thực hành trong kỳ thực tập có tính ứng dụng rất cao, bám sát với nền tảng kiến thức Khoa học Dữ liệu và công nghệ thông tin mình đã được học ở trường. Đặc biệt, chương trình giúp mình tiếp cận sâu hơn với các dịch vụ điện toán đám mây (AWS) và AI thực tế — những mảng mà trên giảng đường mình mới chỉ dừng lại ở mức lý thuyết.
 
 **4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+Sau kỳ thực tập, kỹ năng giải quyết vấn đề, đọc hiểu tài liệu kỹ thuật tiếng Anh và làm việc nhóm của mình đã cải thiện rõ rệt. Ngoài kiến thức chuyên môn, mình còn học được cách quản lý tiến độ công việc, trình bày ý tưởng và tác phong giao tiếp chuyên nghiệp trong môi trường doanh nghiệp.
 
 **5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+Điểm mình thích nhất ở văn hóa tại đây là sự tôn trọng và tinh thần sẵn sàng chia sẻ kiến thức. Dù là thực tập sinh mới, ý kiến của mình vẫn luôn được lắng nghe. Mỗi khi nhóm gặp deadline gấp hoặc sự cố kỹ thuật, mọi người đều phối hợp rất ăn ý để cùng tháo gỡ chứ không đùn đẩy trách nhiệm.
 
 **6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
+Chương trình tạo điều kiện rất tốt về mặt thời gian linh hoạt, giúp mình cân bằng được giữa việc hoàn thành kỳ thực tập và lịch học trên trường. Việc được tham gia các buổi workshop, đào tạo chuyên sâu nội bộ cũng là một giá trị cộng thêm rất lớn đối với mình.
 
+---
 
 ### Một số câu hỏi khác
 - Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
+  Đó là cơ hội được "thực chiến" trên các hạ tầng cloud thật và sự tận tâm của mentor cũng như cộng đồng FCAJ. Mình không chỉ học cách làm cho hệ thống chạy được, mà còn hiểu cách tối ưu chi phí và bảo mật.
 
+- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
+  Mình nghĩ chương trình có thể bổ sung thêm một số tài liệu hướng dẫn tổng hợp (checklist) cho các lỗi phổ biến mà người mới hay gặp phải khi cấu hình dịch vụ, giúp rút ngắn thời gian loay hoay ban đầu.
+
+- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
+  Chắc chắn là có. Đây là một môi trường cực kỳ chất lượng cho những bạn sinh viên muốn định hướng theo mảng Cloud/AI, bởi lộ trình đào tạo bài bản, thực tế và luôn có người đồng hành sát sao.
+
+---
 
 ### Đề xuất & mong muốn
 - Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+  Hy vọng team có thể tổ chức thêm các buổi chia sẻ kinh nghiệm thi chứng chỉ AWS hoặc định hướng lộ trình nghề nghiệp (career path) từ các anh chị đi trước vào giai đoạn cuối kỳ thực tập.
+
+- Bạn có muốn tiếp tục chương trình này trong tương lai?  
+  Nếu có cơ hội, mình rất mong muốn được tiếp tục đồng hành cùng FCAJ ở các dự án chuyên sâu hơn hoặc tham gia hỗ trợ lại cho các bạn thực tập sinh khóa sau.
+
+- Góp ý khác (tự do chia sẻ):  
+  Cảm ơn team FCAJ và các anh chị mentor đã tạo ra một kỳ thực tập rất đáng nhớ và bổ ích cho mình.

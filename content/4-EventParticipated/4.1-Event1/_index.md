@@ -1,126 +1,88 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-11-28
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
-
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+# Summary Report: “AWS for Software & Technology Companies Day”
 
 ### Event Objectives
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+- Share practical strategies for bridging the gap from AI proof-of-concept (POC) to production deployment
+- Introduce architectural foundations for building trusted, governed, and actionable data products for AI Agents
+- Showcase Agentic AI tools for large-scale system migration and modernization on AWS
 
 ### Speakers
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- **Hùng Gia** – Manager, Solutions Architecture, AWS (Opening Keynote)
+- **Dũng Hà** – Solutions Architect, AWS (Session 1)
+- **Bình Trần** – Senior Solutions Architect, AWS (Session 2)
+- **Taiki Đặng** – Solutions Architect, Migration & Modernize | Security, AWS (Session 3)
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### Opening Keynote
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+- **Hùng Gia** opened the program and outlined AWS's direction for adopting AI reliably at enterprise scale.
 
-#### Transitioning to modern application architecture – Microservices
+#### Session 1: From Demo to Deployment – Solving Agentic AI's Toughest Challenges
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+- **Core Problem**: According to a 2025 S&P Global survey, organizations cancel an average of **46%** of AI POCs before production due to the *prototype-to-production chasm*.
+- **Four Pillars for Production AI Agents**:
+  - **Operational Excellence**: End-to-end Observability (*"you can't fix what you can't see"*), balancing cost, latency, and accuracy across Amazon Bedrock inference options.
+  - **Data & Context**: Most agent failures stem from data rather than models. Invest in chunking strategies, relevance ranking, embedding quality, index freshness, and short/long-term memory via **AgentCore Memory**.
+  - **Reliability**: Use deterministic code for calculations and rule checks instead of leaving everything to the agent; combine continuous testing via **AgentCore Evaluations** (13 built-in evaluators plus custom evaluators), A/B testing, and automatic rollback on quality drops.
+  - **Trust**: Enforce identity verification, session isolation, pre-execution policies, and **Amazon Bedrock Guardrails** to block out-of-scope requests (e.g., refusing to disclose internal salary information).
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+#### Session 2: Building High-Quality Data Products for AI Agents
 
-#### Domain-Driven Design (DDD)
+- **Core Message**: Humans pause when spotting suspicious figures using implicit reasoning, whereas AI Agents act immediately and *"fail confidently"* without clean data.
+- **Five Properties of AI-Ready Data**: Trusted, Contextual, Traceable, Governed, and Operational.
+- **Four Architectural Blocks (Built in Order)**:
+  - **Data Contracts & Quality**: Catch bad data at the source using **Managed Service for Apache Flink**, **AWS Glue Data Quality**, and **Amazon SageMaker Catalog**.
+  - **Traceability & Governance**: Record the full decision chain (requester, data version, lineage, tool calls) with **AgentCore Observability**, **AWS CloudTrail**, and **OpenLineage**. Enforce *Act-on-Behalf* permissions with **Cedar** policies and **AWS Lake Formation**.
+  - **The Context Layer**: Standardize Business Glossary definitions, Metrics as code (`dbt`), entity relationships (Ontology / GraphRAG with **Amazon Neptune**), and Ground-truth SQL examples.
+  - **From Searchable to Actionable**: Store open **Apache Iceberg** tables on **Amazon S3 Tables** so Athena, Redshift, and Spark share one copy of data; connect agents via open **MCP** and **A2A** protocols on **AgentCore Gateway**. Any write-back action requires 5 guardrails: narrow tools (typed inputs), hard Cedar limits, human approval for high-impact changes, idempotency keys, and full audit logging.
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+#### Session 3: Migration at Scale with Agentic AI: AWS Transform and Beyond
 
-#### Event-Driven Architecture
-
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
-
-#### Amazon Q Developer
-
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+- **Paradigm Shift**: Moving from traditional migrations (speed tied to headcount) to **Agentic AI Migration**, where agents execute workflows and humans approve key decisions.
+- **Integrated Tooling Ecosystem**:
+  - **AWS Transform**: Purpose-built Agentic AI service for large-scale migration and modernization (over 7 billion lines of code processed, saving ~2 million manual hours). Covers free TCO assessment (*Assess*), wave planning (*Plan*), Landing Zone setup, network/firewall conversion to IaC (Terraform/CDK/CloudFormation), EC2 rehosting, and ECS/EKS containerization.
+  - **Kiro (IDE / CLI)**: Conversational interface connected via MCP Server to monitor, control, and approve **AWS Transform** and **Cloud Migration Factory (CMF)** tasks directly inside the development environment.
+  - **Amazon Bedrock AgentCore**: Orchestrates surrounding operational tasks for each migration wave (ServiceNow/Jira ticketing, post-cutover checks, email notifications).
+- **Three Adoption Models**: **Assist** (keep existing CMF, add Kiro + AWS Transform Assessment), **Automate** (end-to-end AWS Transform automation with human-in-the-loop gates), and **Orchestrate** (unified AWS Transform + Kiro + AgentCore sharing context between humans and agents).
 
 ### Key Takeaways
 
-#### Design Mindset
-
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
-
-#### Technical Architecture
-
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
-
-#### Modernization Strategy
-
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+- Moving AI from demo to production depends more on observability, evaluation loops, and data quality than swapping foundation models.
+- Deterministic code and strict policy boundaries (**Cedar**, **Bedrock Guardrails**, least-privilege IAM) should handle rule enforcement and access control.
+- Data platforms for AI must be built bottom-up: data contracts and lineage first, semantic context second, and guarded tool actions last.
 
 ### Applying to Work
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+- **Improve RAG Data & Context in LegalAI**: Refine article/clause chunking, metadata filtering (effective dates, document versions), and similarity thresholds so retrieved legal passages stay accurate and fresh.
+- **Add Guardrails & Deterministic Checks**: Pair **Amazon Bedrock Guardrails** with deterministic validation for citation formatting and out-of-scope policy questions.
+- **Strengthen Evaluation & Observability**: Build repeatable test sets and track latency, token usage, and retrieval errors in **Amazon CloudWatch** before deploying prompt or model updates.
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+Attending **AWS for Software & Technology Companies Day** gave me a grounded perspective on what it takes to run AI systems beyond a working demo.
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+#### Learning from AWS Solutions Architects
+- Sessions from **Hùng Gia**, **Dũng Hà**, **Bình Trần**, and **Taiki Đặng** connected architectural theory directly to real production bottlenecks such as the 46% POC cancellation rate.
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+#### Connecting Event Insights to LegalAI
+- Seeing how chunking, relevance ranking, index freshness, and guardrails determine agent accuracy directly validated the issues our team encountered while building Vietnamese legal retrieval on Amazon Bedrock and Qdrant.
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+#### Event Photos
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
+![Event Photo 1 - Check-in Tag](theten.jpg)
 
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+![Event Photo 2 - Check In with ACB’s Lead Tech](anhchekin.jpg)
 
-#### Some event photos
-*Add your event photos here*  
+![Event Photo 3 - Lab Work](anhlamlab.jpg)
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+> Overall, the event helped me look beyond calling LLM APIs and focus on data contracts, continuous evaluation, and guardrails when building reliable AI applications on AWS.

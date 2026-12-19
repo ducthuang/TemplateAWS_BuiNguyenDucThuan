@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Rà soát, cải tiến hiệu năng pipeline RAG và nghiên cứu dịch vụ **Amazon Bedrock**.
+* Phối hợp với Backend cấu hình môi trường triển khai trên AWS và kiểm tra kết nối tới **Qdrant Cloud**.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                         |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | -------------------------------------- |
+| 2   | - Đánh giá các điểm hạn chế của pipeline RAG bản đầu (tốc độ phản hồi, độ nhiễu khi câu hỏi dài) và tối ưu hóa code xử lý <br>                                                                            | 02/11/2026   | 02/11/2026      | GitHub Repository                      |
+| 3   | - Nghiên cứu dịch vụ **Amazon Bedrock**: <br>&emsp; + Kiến trúc Serverless Foundation Models <br>&emsp; + Cách kích hoạt quyền truy cập (Model Access) và gọi API qua thư viện `boto3` <br>               | 03/11/2026   | 04/11/2026      | <https://docs.aws.amazon.com/bedrock/> |
+| 4   | - Khảo sát các mô hình nền tảng trên Amazon Bedrock phù hợp với chi phí và hiệu năng dự án (nhóm mô hình Amazon Titan và Amazon Nova) <br>                                                                 | 05/11/2026   | 05/11/2026      | AWS Bedrock Console                    |
+| 5   | - Phối hợp với thành viên Backend thiết lập môi trường triển khai trên AWS, cấu hình IAM Policy cấp quyền gọi Amazon Bedrock an toàn <br>                                                                  | 06/11/2026   | 06/11/2026      | AWS IAM & Bedrock Docs                 |
+| 6   | - Cấu hình kết nối từ hệ thống Backend lên **Qdrant Cloud** (quản lý API Key, Cluster URL và kiểm tra độ trễ truy vấn) <br>                                                                                | 07/11/2026   | 08/11/2026      | Qdrant Cloud Console                   |
 
 
 ### Kết quả đạt được tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Tối ưu hóa mã nguồn xử lý RAG phiên bản đầu, giảm độ trễ và chuẩn bị cấu trúc module sẵn sàng chuyển đổi sang dịch vụ AI đám mây.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Nắm vững kiến trúc và quy trình tích hợp các mô hình AI tạo sinh trên **Amazon Bedrock** thông qua AWS SDK (`boto3`):
+  * Thiết lập quyền truy cập mô hình (Model Access) và phân quyền IAM Policy an toàn
+  * Lựa chọn dòng mô hình **Amazon Titan** và **Amazon Nova** đáp ứng tốt tiêu chí tốc độ, chi phí và khả năng xử lý tiếng Việt
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Kết nối thông suốt hạ tầng Backend trên AWS với **Qdrant Cloud**, sẵn sàng cho giai đoạn tích hợp chính thức ở tuần tiếp theo[cite: 1, 3].

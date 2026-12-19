@@ -1,59 +1,34 @@
 ---
 title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+date: 2026-09-09
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 3:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tìm hiểu các dịch vụ Database và Container cơ bản trên AWS (Amazon RDS, DynamoDB, ECR, ECS).
+* Khởi động dự án nhóm **LegalAI**, chốt phạm vi bài toán và kiến trúc tổng thể.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc                                                                                                                                                                                         | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
+| 2   | - Tìm hiểu dịch vụ cơ sở dữ liệu AWS (Amazon RDS, DynamoDB) <br> - So sánh ưu nhược điểm khi lưu trữ metadata người dùng và lịch sử hội thoại <br>                                                | 09/09/2026   | 09/09/2026      | <https://cloudjourney.awsstudygroup.com/> |
+| 3   | - Tìm hiểu nền tảng container hóa trên AWS: <br>&emsp; + Docker cơ bản <br>&emsp; + Amazon Elastic Container Registry (ECR) & Elastic Container Service (ECS) <br>                                | 10/09/2026   | 10/09/2026      | <https://cloudjourney.awsstudygroup.com/> |
+| 4   | - Họp nhóm khởi động dự án **LegalAI** (Hệ thống tra cứu thông tin pháp lý & nhân sự nội bộ) <br> - Khảo sát bài toán thực tế và phân tích yêu cầu chức năng/phi chức năng <br>                   | 11/09/2026   | 11/09/2026      | Tài liệu dự án nội bộ FCAJ                |
+| 5   | - Phân chia vai trò trong nhóm (AI/RAG Pipeline, Backend, Frontend, Cloud Infra) <br> - Thống nhất luồng hoạt động tổng thể của hệ thống <br>                                                     | 12/09/2026   | 12/09/2026      | Tài liệu dự án nội bộ FCAJ                |
+| 6   | - Thiết lập kho mã nguồn chung trên GitHub và quy ước làm việc nhóm <br> - Lập kế hoạch triển khai chi tiết từng giai đoạn dự án <br>                                                             | 13/09/2026   | 13/09/2026      | GitHub Repository                         |
 
 
 ### Kết quả đạt được tuần 3:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Nắm được cách lựa chọn và triển khai các dịch vụ Database và Container trên AWS:
+  * Lưu trữ dữ liệu có cấu trúc và phi cấu trúc (Amazon RDS và DynamoDB)
+  * Quản lý và vận hành container (Docker, Amazon ECR, Amazon ECS)
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Xác định rõ mục tiêu, phạm vi và đối tượng sử dụng của dự án **LegalAI**.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+* Hoàn thiện sơ đồ luồng dữ liệu mức cao (High-level Architecture) và phân công nhiệm vụ rõ ràng cho từng thành viên.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Khởi tạo thành công kho mã nguồn chung trên GitHub và thống nhất lộ trình phát triển cho các tuần tiếp theo.

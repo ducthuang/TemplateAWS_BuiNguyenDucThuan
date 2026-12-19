@@ -1,125 +1,67 @@
 ---
 title: "Event 2"
-date: 2024-01-01
-weight: 1
+date: 2026-12-03
+weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+# Bài thu hoạch “Kiro Crew & Thực hành xây dựng web Take Ownership”
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Giới thiệu về **Kiro Crew** và cách tiếp cận phát triển phần mềm có cấu trúc cùng Kiro
+- Trình bày các tính năng nổi bật của Kiro, đặc biệt là **bot Kiro** trong việc hỗ trợ và tự động hóa tác vụ lập trình
+- Hướng dẫn bài thực hành tạo ứng dụng web **Take Ownership** trực tiếp bằng Kiro
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Đội ngũ Kiro Crew & điều phối viên chương trình** 
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Giới thiệu về Kiro Crew
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+- **Kiro Crew** tập trung chia sẻ cách làm việc thực tế với Kiro thay vì chỉ hỏi đáp rời rạc từng đoạn code.
+- Nhấn mạnh việc giữ rõ yêu cầu, thiết kế và danh sách đầu việc để lập trình viên luôn kiểm soát được mã nguồn tạo ra.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Các tính năng nổi bật và bot Kiro
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+- **Hỗ trợ quy trình phát triển mạch lạc**: Đi từ làm rõ yêu cầu, chia nhỏ tác vụ đến viết code và kiểm tra ngay trong cùng môi trường làm việc.
+- **Bot Kiro**: Điểm nhấn chính của buổi chia sẻ, giúp đảm nhận các tác vụ lặp lại, phối hợp thực hiện theo từng bước và giữ ngữ cảnh nhất quán giữa nhiều file.
+- **Kiểm duyệt bởi lập trình viên**: Người dùng xem lại từng thay đổi, điều chỉnh phạm vi và chạy thử trước khi chấp nhận mã nguồn.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### Bài thực hành: Tạo web “Take Ownership” bằng Kiro
 
-#### Domain-Driven Design (DDD)
-
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
-
-#### Event-Driven Architecture
-
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
-
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+- **Xây dựng ứng dụng trong thời gian giới hạn**: Người tham gia trực tiếp dùng Kiro để tạo hoàn chỉnh giao diện và luồng chức năng cho trang web bán hàng **Take Ownership**.
+- **Triển khai theo từng chặng nhỏ**: Tách phần bố cục giao diện, trạng thái dữ liệu và tương tác người dùng thành từng bước ngắn, chạy kiểm tra ngay sau mỗi bước thay vì yêu cầu sinh toàn bộ trong một lần.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
-
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
-
-#### Kiến Trúc Kỹ Thuật
-
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
-
-#### Chiến Lược Hiện Đại Hóa
-
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+- Chia nhỏ yêu cầu thành từng đầu việc rõ ràng giúp **Kiro** và **bot Kiro** tạo ra mã nguồn gọn, dễ sửa lỗi hơn nhiều so với prompt dài chung chung.
+- Tốc độ sinh code chỉ thực sự có giá trị khi đi kèm tinh thần làm chủ sản phẩm: đọc kỹ phần thay đổi, kiểm tra trường hợp biên và tự chạy thử luồng sử dụng.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- **Phát triển tính năng theo module**: Áp dụng cách chia nhỏ tác vụ trên Kiro khi chỉnh sửa giao diện và tích hợp API cho dự án **LegalAI**.
+- **Dựng bản thử nghiệm nhanh**: Tận dụng quy trình làm việc với bot Kiro từ bài **Take Ownership** để thử nghiệm nhanh các màn hình thống kê và biểu mẫu phản hồi trước khi đưa vào nhánh chính.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Buổi chia sẻ về **Kiro Crew** kết hợp bài thực hành **Take Ownership** giúp tôi trải nghiệm trực tiếp cách phối hợp với bot lập trình dưới áp lực thời gian thực tế.
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+#### Tìm hiểu Kiro Crew và bot Kiro
+- Quan sát cách **bot Kiro** xử lý phần khung lặp lại trong khi lập trình viên giữ vai trò kiểm tra giúp tôi phân biệt rõ khâu nào nên giao cho AI và khâu nào cần tự quyết định.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
-
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
-
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
-
-#### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+#### Thực hành dựng web “Take Ownership”
+- Tự tay hoàn thiện trang web **Take Ownership** buộc tôi phải viết yêu cầu cụ thể, kiểm thử ngay sau từng lần cập nhật và xử lý sớm các lỗi hiển thị hoặc logic.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
-> Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
+
+![Hình ảnh sự kiện 1 -Ảnh làm Lab](lamlabkiro.jpg)
+
+![Hình ảnh sự kiện 2 - Ảnh Nhóm Thi Làm Lab ](anhnhomlamlab.jpg)
+
+![Hình ảnh sự kiện 3 - Ảnh Nhận Quà ](anhnhangiai.jpg)
+
+> Tổng thể, sự kiện giúp tôi thấy rõ cách Kiro Crew và bot Kiro biến việc lập trình cùng AI thành một quy trình có kiểm soát và dễ kiểm chứng hơn.

@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 9:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tích hợp chính thức **Amazon Bedrock** vào hệ thống với **Titan Embeddings V2** và **Amazon Nova Lite**.
+* Cải tiến phương pháp truy hồi tài liệu nhằm nâng cao tính phù hợp của ngữ cảnh và độ chính xác của câu trả lời.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------- |
+| 2   | - Tích hợp mô hình **Amazon Titan Text Embeddings V2** qua Bedrock API để tạo vector embedding cho tài liệu và câu truy vấn <br> - Re-index toàn bộ kho dữ liệu pháp lý lên Qdrant Cloud theo không gian vector mới <br> | 09/11/2026   | 10/11/2026      | AWS Bedrock Documentation     |
+| 3   | - Tích hợp mô hình **Amazon Nova Lite** làm mô hình ngôn ngữ sinh câu trả lời chính <br> - Tinh chỉnh các tham số suy luận (`temperature`, `top_p`, `max_tokens`) để câu trả lời súc tích, chuẩn xác <br> | 11/11/2026   | 11/11/2026      | AWS Bedrock Documentation     |
+| 4   | - Cải tiến phương pháp truy hồi tài liệu: kết hợp lọc theo Metadata (Metadata Filtering) và tinh chỉnh ngưỡng điểm tương đồng (Score Threshold) <br>                                                        | 12/11/2026   | 13/11/2026      | Qdrant Documentation          |
+| 5   | - Kiểm tra tính phù hợp của tập tài liệu được truy hồi (Context Relevance) và đối chiếu nội dung phản hồi từ Nova Lite với văn bản gốc <br>                                                                | 14/11/2026   | 14/11/2026      | Bộ test case nội bộ           |
+| 6   | - Tối ưu hóa xử lý bất đồng bộ (Async) khi gọi Bedrock API để giảm thời gian chờ phản hồi trên giao diện người dùng <br>                                                                                   | 15/11/2026   | 15/11/2026      | GitHub Repository             |
 
 
 ### Kết quả đạt được tuần 9:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Chuyển đổi thành công toàn bộ lõi AI sang hệ sinh thái **Amazon Bedrock** sử dụng **Titan Embeddings V2** và **Amazon Nova Lite**.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Cải thiện rõ rệt chất lượng truy hồi văn bản và nội dung phản hồi tiếng Việt thông qua:
+  * Kết hợp lọc Metadata và ngưỡng điểm tương đồng để loại bỏ tài liệu nhiễu
+  * Tinh chỉnh tham số sinh văn bản giúp câu trả lời bám sát căn cứ pháp lý
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Giảm độ trễ phản hồi trên giao diện người dùng nhờ tối ưu hóa luồng gọi API bất đồng bộ tới Amazon Bedrock.

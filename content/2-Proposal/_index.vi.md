@@ -1,108 +1,103 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-09-16
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# LegalAI: Nền tảng Tra cứu Thông tin Pháp lý & Nhân sự Ứng dụng RAG
+## Giải pháp AWS Serverless cho bài toán Truy xuất Văn bản Pháp luật Tiếng Việt Chính xác
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+### 1. Tóm tắt điều hành
+**LegalAI** là nền tảng trợ lý ảo thông minh hỗ trợ tra cứu thông tin pháp lý và quy định nhân sự nội bộ, được phát triển trong khuôn khổ chương trình thực tập **AWS First Cloud AI Journey**. Nhằm khắc phục hạn chế của việc tra cứu thủ công trên khối lượng lớn văn bản pháp luật tiếng Việt, hệ thống kết hợp kiến trúc **Retrieval-Augmented Generation (RAG)** với hạ tầng điện toán đám mây phi máy chủ (Serverless) trên AWS. Thông qua sự phối hợp giữa **AWS Amplify**, **Amazon API Gateway**, **AWS Lambda**, **Amazon Bedrock** (**Titan Text Embeddings V2** và **Amazon Nova Lite**) cùng **Qdrant Cloud** và **Supabase PostgreSQL**, LegalAI mang lại câu trả lời nhanh chóng, bám sát ngữ cảnh, kèm trích dẫn nguồn minh bạch với chi phí vận hành tối ưu.
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+### 2. Tuyên bố vấn đề
+#### Vấn đề hiện tại
+Nhân sự, bộ phận hành chính và pháp chế thường mất nhiều thời gian để tìm kiếm thủ công trong hàng trăm trang văn bản luật, bộ luật lao động và quy chế nội bộ (lưu trữ rời rạc dưới dạng PDF, Word, TXT) khi cần giải đáp các tình huống nghiệp vụ. Các công cụ tìm kiếm từ khóa truyền thống không hiểu được ngữ nghĩa câu hỏi, trong khi các mô hình ngôn ngữ lớn (LLM) thuần túy dễ gặp hiện tượng ảo giác thông tin (hallucination), thiếu cập nhật văn bản mới và không thể trích dẫn chính xác điều khoản gốc.
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+#### Giải pháp
+LegalAI giải quyết bài toán trên bằng kiến trúc RAG chuẩn hóa triển khai trên nền tảng AWS:
+* **Giao diện Web & Định tuyến**: Ứng dụng web triển khai trên **AWS Amplify Hosting** (tích hợp CDN **Amazon CloudFront**) và định tuyến tên miền riêng thông qua **Amazon Route 53**.
+* **Xác thực & Lưu trữ dữ liệu người dùng**: Quản lý thông tin người dùng, lịch sử hội thoại và metadata trên **Supabase PostgreSQL**, kết hợp xác thực bảo mật qua **OTP Email**.
+* **Điều phối RAG Serverless**: Yêu cầu hỏi đáp từ người dùng đi qua **Amazon API Gateway (REST API)** tới **AWS Lambda**. Tại đây, Lambda gọi **Amazon Bedrock (Titan Text Embeddings V2)** để tạo vector truy vấn, tìm kiếm các đoạn văn bản pháp lý liên quan nhất từ **Qdrant Cloud Vector Database**, sau đó gửi ngữ cảnh kèm câu hỏi tới **Amazon Bedrock (Nova Lite)** để tổng hợp câu trả lời có trích dẫn.
+* **Bảo mật & Giám sát**: Phân quyền chặt chẽ bằng **AWS IAM** và theo dõi nhật ký hoạt động, hiệu năng thông qua **Amazon CloudWatch**.
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+#### Lợi ích và Hoàn vốn đầu tư (ROI)
+* **Độ chính xác và tin cậy cao**: Mọi câu trả lời đều bám sát văn bản gốc và đính kèm trích dẫn cụ thể (Tên văn bản, Chương, Điều, Khoản), loại bỏ tình trạng suy diễn sai lệch.
+* **Tối ưu hiệu suất làm việc**: Rút ngắn thời gian tra cứu quy định pháp lý từ hàng giờ xuống chỉ còn vài giây.
+* **Chi phí vận hành tối ưu**: Kiến trúc Serverless tính phí theo lượt sử dụng thực tế (Pay-as-you-go) giúp duy trì chi phí hạ tầng ở mức rất thấp (khoảng 2,5 – 3,5 USD/tháng ở quy mô thử nghiệm và sử dụng nội bộ), không tốn chi phí duy trì máy chủ nhàn rỗi.
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+### 3. Kiến trúc giải pháp
+Hệ thống áp dụng kiến trúc AWS Serverless hướng sự kiện (event-driven), tách biệt rõ ràng giữa tầng giao diện, tầng xác thực/lưu trữ hội thoại và tầng xử lý truy hồi AI. Luồng hoạt động tổng thể được minh họa qua sơ đồ dưới đây:
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+![Kiến trúc hệ thống LegalAI](/images/2-Proposal/legalai_architecture.png)
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+#### Các dịch vụ AWS sử dụng
+* **Amazon Route 53**: Quản lý phân giải tên miền cho hệ thống (`legalai.id.vn`).
+* **AWS Amplify Hosting & Amazon CloudFront**: Tự động build, triển khai giao diện web và phân phối nội dung tốc độ cao qua mạng lưới CDN kèm chứng chỉ bảo mật SSL/TLS.
+* **Amazon API Gateway**: Cung cấp cổng giao tiếp `RAG REST API` an toàn kết nối giao diện web với tầng xử lý backend.
+* **AWS Lambda**: Đóng vai trò điều phối trung tâm của luồng RAG — tiếp nhận câu hỏi, gọi mô hình embedding, truy vấn Qdrant Cloud và gọi mô hình sinh câu trả lời.
+* **Amazon Bedrock**: Cung cấp các mô hình AI nền tảng dạng Serverless, bao gồm **Titan Text Embeddings V2** để mã hóa vector ngữ nghĩa và **Amazon Nova Lite** để sinh câu trả lời tiếng Việt nhanh, chuẩn xác.
+* **AWS IAM**: Thiết lập quyền thực thi (Execution Permissions) cho Lambda theo nguyên tắc đặc quyền tối thiểu khi giao tiếp với Bedrock và CloudWatch.
+* **Amazon CloudWatch**: Ghi nhận log thực thi, giám sát độ trễ API và cảnh báo lỗi hệ thống.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Thành phần bổ trợ bên ngoài
+* **Qdrant Cloud Vector Database**: Lưu trữ vector embedding và payload metadata pháp lý phục vụ tìm kiếm tương đồng ngữ nghĩa (Cosine Similarity) tốc độ cao.
+* **Supabase PostgreSQL**: Lưu trữ dữ liệu tài khoản người dùng, lịch sử phiên trò chuyện (Conversations) và thông tin đánh giá phản hồi.
+* **OTP Email Service**: Gửi mã xác thực một lần (OTP) qua email phục vụ quy trình đăng ký và đăng nhập an toàn.
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+### 4. Triển khai kỹ thuật
+#### Các giai đoạn triển khai
+Dự án được triển khai theo 4 giai đoạn chính xuyên suốt 12 tuần thực tập:
+1. **Phân tích yêu cầu & Thiết kế kiến trúc (Tuần 2–4)**: Khảo sát bài toán tra cứu pháp lý, đánh giá các mô hình Embedding/LLM hỗ trợ tiếng Việt và thiết kế kiến trúc AWS Serverless kết hợp Qdrant.
+2. **Tiền xử lý dữ liệu & Lập chỉ mục Vector (Tuần 5–7)**: Trích xuất, làm sạch dữ liệu từ PDF, Word, TXT sang Markdown chuẩn hóa; phân đoạn văn bản theo cấu trúc Điều/Khoản kèm metadata và nạp vector vào Qdrant.
+3. **Tích hợp Cloud & Tối ưu hóa RAG (Tuần 8–10)**: Chuyển đổi lõi AI sang **Amazon Bedrock** (Titan Embeddings V2 & Nova Lite), kết nối Lambda với Qdrant Cloud và API Gateway, tích hợp Amplify Hosting, Supabase PostgreSQL và hoàn thiện tính năng phản hồi/thống kê quản trị.
+4. **Kiểm thử, Bảo mật & Bàn giao (Tuần 11–12)**: Kiểm thử chịu tải đồng thời, rà soát bảo mật IAM và API Keys, hoàn thiện tài liệu kỹ thuật và báo cáo nghiệm thu sản phẩm.
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+#### Yêu cầu kỹ thuật
+* **Pipeline xử lý dữ liệu**: Ngôn ngữ Python (`PyMuPDF`, `python-docx`, `boto3`, `qdrant-client`) phục vụ làm sạch văn bản, bóc tách metadata tự động và đồng bộ vector.
+* **Backend Serverless**: Môi trường thực thi AWS Lambda (Python) tối ưu cấu hình bộ nhớ và thời gian chờ cho các tác vụ gọi Bedrock API, kết nối qua API Gateway có cấu hình CORS và giới hạn lưu lượng (Throttling).
+* **Frontend & Cơ sở dữ liệu**: Ứng dụng web triển khai qua quy trình CI/CD của AWS Amplify, kết nối trực tiếp với Supabase PostgreSQL để quản lý phiên hội thoại và xác thực OTP Email.
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+### 5. Lộ trình & Mốc triển khai
+* **Tháng 1 (Tuần 1–4)**: Làm quen hạ tầng AWS cốt lõi (VPC, IAM, EC2, S3), khởi động dự án **LegalAI** và nghiên cứu chuyên sâu kiến trúc LLM/RAG.
+* **Tháng 2 (Tuần 5–8)**: Làm sạch dữ liệu luật sang Markdown, xây dựng bộ phân đoạn văn bản theo Điều/Khoản kèm metadata, thiết lập Qdrant và tích hợp Amazon Bedrock.
+* **Tháng 3 (Tuần 9–12)**: Vận hành chính thức Titan Embeddings V2 & Nova Lite, tích hợp hoàn chỉnh Amplify + Route 53 + API Gateway, kiểm soát chất lượng câu trả lời, kiểm thử tải và bảo vệ kết quả dự án.
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+### 6. Ước tính ngân sách
+Chi tiết ước tính chi phí có thể tham khảo trên [AWS Pricing Calculator](https://calculator.aws/) hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+#### Chi phí hạ tầng dự kiến hàng tháng (Mức tải thử nghiệm & sử dụng nội bộ)
+* **AWS Amplify Hosting & CloudFront**: ~0,50 USD/tháng (chi phí build, lưu trữ tĩnh và truyền tải dữ liệu).
+* **Amazon Route 53**: 0,50 USD/tháng (1 Hosted Zone).
+* **Amazon API Gateway (REST API)**: ~0,04 USD/tháng (~10.000 lượt gọi API).
+* **AWS Lambda**: 0,00 USD/tháng (nằm trong hạn mức Free Tier: 1 triệu request và 400.000 GB-giây/tháng).
+* **Amazon Bedrock (Titan Embeddings V2 & Nova Lite)**: ~1,50 – 2,50 USD/tháng (tính phí theo lượng token thực tế cho khoảng 10.000 lượt truy vấn).
+* **Amazon CloudWatch**: 0,00 USD/tháng (nằm trong hạn mức Free Tier cho log và chỉ số cơ bản).
+* **Qdrant Cloud & Supabase PostgreSQL**: 0,00 USD/tháng (sử dụng gói Free Tier đáp ứng tốt quy mô đồ án và thử nghiệm).
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+**Tổng chi phí ước tính**: **~2,54 – 3,54 USD/tháng** (~30,48 – 42,48 USD/12 tháng).
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+### 7. Đánh giá rủi ro
+#### Ma trận rủi ro
+* **Ảo giác thông tin (Hallucination) hoặc trích dẫn sai điều khoản**: Ảnh hưởng cao, xác suất trung bình.
+* **Độ trễ mạng hoặc timeout khi gọi dịch vụ đám mây (Bedrock / Qdrant Cloud)**: Ảnh hưởng trung bình, xác suất thấp.
+* **Phát sinh chi phí token ngoài dự kiến**: Ảnh hưởng trung bình, xác suất thấp.
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+#### Chiến lược giảm thiểu
+* **Kiểm soát độ chính xác**: Thiết lập System Prompt chặt chẽ yêu cầu Nova Lite *chỉ* trả lời dựa trên ngữ cảnh được cung cấp, áp dụng ngưỡng lọc điểm tương đồng (Score Threshold) và đính kèm metadata trích dẫn cho mọi đoạn văn bản.
+* **Tối ưu độ trễ**: Áp dụng xử lý bất đồng bộ (Async) trong Lambda, tối ưu kích thước chunk để tiết kiệm token đầu vào và cấu hình cơ chế retry kết hợp giám sát qua CloudWatch.
+* **Kiểm soát ngân sách**: Thiết lập cảnh báo chi tiêu qua **AWS Budgets**, giới hạn tần suất truy cập (Rate Limiting) trên API Gateway và giới hạn số token đầu ra (`max_tokens`).
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+#### Kế hoạch dự phòng
+* Hiển thị thông báo từ chối trả lời an toàn và hướng dẫn người dùng liên hệ trực tiếp bộ phận Pháp chế/Nhân sự khi hệ thống không tìm thấy văn bản đạt ngưỡng tin cậy hoặc khi dịch vụ API tạm gián đoạn.
+* Sử dụng phân quyền IAM và cơ chế khóa lưu lượng trên API Gateway để ngắt ngay các truy cập bất thường gây tăng đột biến chi phí.
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+### 8. Kết quả kỳ vọng
+#### Cải tiến kỹ thuật
+* Thay thế hoàn toàn quy trình tìm kiếm văn bản thủ công bằng hệ thống hỏi đáp ngữ nghĩa tiếng Việt tức thì, có trích dẫn căn cứ pháp lý rõ ràng.
+* Xây dựng thành công kiến trúc Serverless tự động mở rộng, không tốn công sức quản trị máy chủ vật lý khi bổ sung thêm kho văn bản mới.
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
-
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+#### Giá trị dài hạn
+* Tạo ra khung giải pháp RAG chuẩn hóa trên nền tảng AWS, dễ dàng nhân rộng và tái sử dụng cho các bài toán tra cứu tri thức nội bộ khác của doanh nghiệp (hỗ trợ kỹ thuật IT, quy trình đào tạo nhân sự mới, chính sách tài chính) trong tương lai.

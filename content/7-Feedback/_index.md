@@ -6,42 +6,48 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+> Here, I would like to share my personal perspectives and experiences after accompanying the **First Cloud AI Journey (FCAJ)** program, hoping to contribute a small part to help the organizing team further improve for upcoming cohorts.
 
 ### Overall Evaluation
 
 **1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+The working atmosphere at FCAJ is very dynamic, open, and comfortable without feeling restrictive. Senior members and fellow interns are all very enthusiastic and willing to answer questions whenever I encounter obstacles during labs or project execution. However, if the program could organize more extracurricular activities or casual meetups among small groups, the bond between members would be even stronger.
 
 **2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+I am very impressed with my mentor's guidance style: instead of pointing out mistakes immediately, they often ask suggestive questions so I can find the solution myself and deeply understand the root of the problem. Additionally, the team admin supports procedures, documents, and schedules very promptly, allowing me to focus completely on technical work.
 
 **3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+The tasks and hands-on labs during the internship are highly practical and align closely with the Data Science and IT foundation I learned at university. In particular, the program helped me dive deeper into real-world cloud computing services (AWS) and AI architectures—areas that only stopped at the theoretical level in university lectures.
 
 **4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+After the internship, my problem-solving skills, ability to read and understand English technical documentation, and teamwork skills have improved significantly. Beyond technical expertise, I also learned how to manage project timelines, present ideas, and maintain professional communication in a corporate environment.
 
 **5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+What I appreciate most about the culture here is mutual respect and the willingness to share knowledge. Even as a new intern, my opinions were always heard. Whenever the team faced tight deadlines or technical issues, everyone coordinated seamlessly to resolve them together rather than shifting blame.
 
 **6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+The program provides great flexibility in terms of time, helping me balance completing my internship tasks with my university schedule. Being able to participate in internal workshops and in-depth training sessions is also a huge value-add for me.
 
 ---
 
 ### Additional Questions
 - What did you find **most satisfying** during your internship?  
+  It was the opportunity to get hands-on experience on real cloud infrastructures and the dedication of both the mentors and the FCAJ community. I didn't just learn how to make a system run, but also understood how to optimize costs and security.
+
 - What do you think the company **should improve** for future interns?  
+  I think the program could add some consolidated troubleshooting checklists for common errors that beginners often encounter when configuring services, helping reduce initial trial-and-error time.
+
 - If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+  Definitely yes. This is an extremely high-quality environment for students aiming to pursue Cloud/AI, as the training roadmap is well-structured, practical, and always backed by close mentorship.
 
 ---
 
 ### Suggestions & Expectations
 - Do you have any suggestions to improve the internship experience?  
+  I hope the team can organize additional sharing sessions on AWS certification exam experiences or career path orientations from seniors toward the end of the internship.
+
 - Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+  If given the opportunity, I would love to continue accompanying FCAJ on more advanced projects or return to support interns in future cohorts.
+
+- Any other comments (free sharing):  
+  Thank you to the FCAJ team and all the mentors for creating such a memorable and rewarding internship experience for me.

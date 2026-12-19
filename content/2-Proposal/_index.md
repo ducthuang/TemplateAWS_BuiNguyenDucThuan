@@ -1,115 +1,103 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-09-16
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
-
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+# LegalAI: Enterprise Legal & HR Retrieval-Augmented Generation Platform
+## A Serverless AWS Solution for Accurate Vietnamese Legal Information Retrieval
 
 ### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+**LegalAI** is an intelligent legal and internal human resources information retrieval platform developed during the AWS First Cloud AI Journey internship. Designed to eliminate time-consuming manual searches across dense Vietnamese regulatory and corporate policy documents, the platform combines a **Retrieval-Augmented Generation (RAG)** pipeline with a modern serverless web architecture. By leveraging **AWS Amplify**, **Amazon API Gateway**, **AWS Lambda**, and **Amazon Bedrock** (utilizing **Titan Text Embeddings V2** and **Amazon Nova Lite**) alongside **Qdrant Cloud** and **Supabase PostgreSQL**, LegalAI delivers fast, context-grounded answers with transparent source citations while maintaining low operational costs.
 
 ### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+#### What’s the Problem?
+Employees, HR teams, and legal staff frequently spend hours manually searching through hundreds of pages of Vietnamese legal documents, labor codes, and internal company regulations (stored across disparate PDF, Word, and text files) to answer routine compliance or policy questions. Traditional keyword-based search lacks semantic understanding, while standalone Large Language Models (LLMs) suffer from hallucinations, outdated legal knowledge, and an inability to cite exact articles or clauses.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+#### The Solution
+LegalAI addresses these challenges through a structured RAG architecture hosted on AWS:
+* **Frontend & Routing**: Built as a responsive web application hosted on **AWS Amplify** (backed by **Amazon CloudFront** CDN) and mapped to a custom domain via **Amazon Route 53**.
+* **Authentication & Data Persistence**: Manages user sessions, conversation history, and administrative metadata using **Supabase PostgreSQL**, secured with **OTP Email** verification.
+* **Serverless RAG Orchestration**: User chat requests pass through **Amazon API Gateway (REST API)** to **AWS Lambda**, which embeds the query via **Amazon Bedrock (Titan Text Embeddings V2)**, retrieves the top relevant legal chunks from **Qdrant Cloud Vector Database**, and synthesizes an accurate, cited answer using **Amazon Bedrock (Nova Lite)**.
+* **Governance & Observability**: Secured with fine-grained **AWS IAM** execution permissions and monitored end-to-end with **Amazon CloudWatch**.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+#### Benefits and Return on Investment
+* **High Accuracy & Trust**: Grounds every response strictly in verified legal documents with explicit citations (Document Name, Chapter, Article, Clause), preventing AI hallucinations.
+* **Operational Efficiency**: Reduces legal and HR policy lookup times from hours to seconds, freeing staff from repetitive manual inquiries.
+* **Cost-Effective Serverless Scaling**: Pay-per-use pricing across Lambda, API Gateway, and Bedrock keeps monthly infrastructure costs minimal (under $3–$5/month for light-to-moderate internal usage) with zero idle server overhead.
 
 ### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+The platform employs an event-driven, serverless AWS architecture integrated with managed vector and relational databases to separate web presentation, authentication, and AI retrieval workloads. The end-to-end request flow is illustrated below:
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+![LegalAI System Architecture](/images/2-Proposal/legalai_architecture.png)
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### AWS Services Used
+* **Amazon Route 53**: Manages DNS routing for the custom application domain (`legalai.id.vn`).
+* **AWS Amplify Hosting & Amazon CloudFront**: Builds, deploys, and delivers the frontend web application globally with low latency and SSL/TLS encryption.
+* **Amazon API Gateway**: Exposes a secure REST API endpoint (`RAG REST API`) bridging the frontend application and the serverless AI backend.
+* **AWS Lambda**: Orchestrates the core RAG workflow—processing user queries, calling embedding and generation models, querying Qdrant Cloud, and formatting cited responses.
+* **Amazon Bedrock**: Provides serverless access to foundation models, specifically **Titan Text Embeddings V2** for semantic query/document vectorization and **Amazon Nova Lite** for fast, grounded Vietnamese answer generation.
+* **AWS IAM**: Enforces the Principle of Least Privilege via dedicated Lambda execution roles to securely authorize calls to Bedrock and CloudWatch.
+* **Amazon CloudWatch**: Captures execution logs, tracks API latency, and monitors system errors for troubleshooting.
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
-
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+#### External & Supporting Components
+* **Qdrant Cloud Vector Database**: Stores dense vector embeddings and structured legal metadata payloads for high-speed Cosine Similarity search.
+* **Supabase PostgreSQL**: Persists user profiles, conversation threads, chat history, and user feedback metadata.
+* **OTP Email Service**: Handles passwordless one-time passcode verification during user registration and login.
 
 ### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+#### Implementation Phases
+The project follows four structured engineering phases across the 12-week internship:
+1. **Requirements Analysis & Architecture Design (Weeks 2–4)**: Define legal retrieval requirements, benchmark Vietnamese embedding/LLM models, and design the AWS serverless + Qdrant architecture.
+2. **Data Preprocessing & Vector Indexing (Weeks 5–7)**: Extract and clean raw PDF, DOCX, and TXT legal corpora into structured Markdown, apply structure-aware chunking by Article/Clause with rich metadata, and index vectors into Qdrant.
+3. **Cloud Integration & RAG Optimization (Weeks 8–10)**: Migrate AI inference to **Amazon Bedrock** (Titan Embeddings V2 & Nova Lite), connect AWS Lambda with Qdrant Cloud and API Gateway, integrate Supabase PostgreSQL and Amplify hosting, and implement user feedback/admin analytics.
+4. **Testing, Security Hardening & Handover (Weeks 11–12)**: Perform concurrency load testing, audit IAM permissions and API key security, finalize technical documentation, and deliver the live demo.
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+#### Technical Requirements
+* **Data Pipeline**: Python (`PyMuPDF`, `python-docx`, `boto3`, `qdrant-client`) for automated text cleaning, metadata extraction, and vector upserts.
+* **Cloud Backend**: Python-based AWS Lambda runtime configured with sufficient memory/timeout settings for Bedrock API calls, exposed via API Gateway with CORS and throttling controls.
+* **Frontend & Database**: Modern web application deployed via AWS Amplify CI/CD, connected to Supabase PostgreSQL for state management and OTP email authentication.
 
 ### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+* **Month 1 (Weeks 1–4)**: AWS core infrastructure onboarding (VPC, IAM, EC2, S3), LegalAI project kickoff, and LLM/RAG architectural research.
+* **Month 2 (Weeks 5–8)**: Legal corpus cleaning and Markdown conversion, Article/Clause chunking with metadata, Qdrant vector database setup, and Amazon Bedrock integration design.
+* **Month 3 (Weeks 9–12)**: Production deployment of Titan Embeddings V2 & Nova Lite, Amplify + Route 53 + API Gateway full-stack integration, response quality auditing, load testing, and final project presentation.
 
 ### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+You can review the detailed cloud cost estimate on the [AWS Pricing Calculator](https://calculator.aws/) or download the [Budget Estimation File](../attachments/budget_estimation.pdf).
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+#### Estimated Monthly Infrastructure Costs (Light-to-Moderate Workload)
+* **AWS Amplify Hosting & CloudFront**: ~$0.50/month (build minutes, static hosting, and data transfer).
+* **Amazon Route 53**: $0.50/month (1 Hosted Zone).
+* **Amazon API Gateway (REST API)**: ~$0.04/month (~10,000 requests).
+* **AWS Lambda**: $0.00/month (covered within AWS Free Tier: 1M requests and 400,000 GB-seconds/month).
+* **Amazon Bedrock (Titan Embeddings V2 & Nova Lite)**: ~$1.50 – $2.50/month (pay-per-token pricing based on ~10,000 queries and context tokens).
+* **Amazon CloudWatch**: $0.00/month (covered within Free Tier for basic logs and metrics).
+* **Qdrant Cloud & Supabase PostgreSQL**: $0.00/month (Free Tier clusters suitable for MVP and thesis scale).
 
-Total: $0.7/month, $8.40/12 months
-
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+**Estimated Total**: **~$2.54 – $3.54 USD/month** (~$30.48 – $42.48 USD/12 months).
 
 ### 7. Risk Assessment
 #### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+* **LLM Hallucination or Inaccurate Legal Citations**: High impact, medium probability.
+* **Third-Party Cloud Latency / API Timeouts (Bedrock or Qdrant Cloud)**: Medium impact, low probability.
+* **Unexpected Token Spend / Cost Overruns**: Medium impact, low probability.
 
 #### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+* **Hallucination Control**: Enforce strict system prompts instructing Nova Lite to answer *only* from retrieved context, apply Cosine Similarity score thresholds, and attach verifiable metadata citations to every chunk.
+* **Latency & Availability**: Implement asynchronous API calls in Lambda, optimize chunk sizes to reduce input token counts, and configure proper timeout/retry logic with CloudWatch alarms.
+* **Cost Governance**: Set up **AWS Budgets** alerts, restrict API Gateway rate limits/throttling, and cap `max_tokens` per response.
 
 #### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+* Return a graceful fallback message advising users to consult HR/Legal personnel directly if Qdrant Cloud or Bedrock experiences transient downtime or returns zero matching documents above the confidence threshold.
+* Use IAM policy restrictions and API Gateway throttling to immediately halt traffic spikes if anomalous usage is detected.
 
 ### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+#### Technical Improvements
+* Replaces slow manual document searching with instant, semantic Vietnamese legal Q&A backed by verifiable source references.
+* Delivers a fully serverless, zero-maintenance cloud architecture capable of scaling seamlessly as the organization adds new legal documents and users.
+
+#### Long-Term Value
+* Establishes a reusable, extensible enterprise RAG blueprint on AWS that can be expanded to additional internal knowledge domains (IT support, onboarding, financial policies) in future iterations.

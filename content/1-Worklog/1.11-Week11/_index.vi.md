@@ -1,59 +1,30 @@
 ---
 title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Kiểm thử toàn diện hiệu năng, độ ổn định và tính bảo mật của hệ thống **LegalAI**.
+* Biên soạn tài liệu kỹ thuật, sơ đồ kiến trúc AWS và chuẩn bị nội dung Proposal, Workshop.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------- |
+| 2   | - Thực hiện kiểm thử tải (Load Testing) để đánh giá độ ổn định và thời gian phản hồi khi có nhiều người dùng truy vấn đồng thời <br>                                                                       | 23/11/2026   | 23/11/2026      | Công cụ kiểm thử hiệu năng    |
+| 3   | - Rà soát cấu hình bảo mật trên AWS (quyền hạn IAM, quản lý biến môi trường, bảo vệ API Key của Amazon Bedrock và Qdrant Cloud) <br>                                                                        | 24/11/2026   | 24/11/2026      | AWS Security Best Practices   |
+| 4   | - Thiết kế hoàn chỉnh sơ đồ kiến trúc hệ thống (Architecture Diagram) thể hiện rõ luồng dữ liệu qua các dịch vụ AWS và Qdrant Cloud <br>                                                                   | 25/11/2026   | 26/11/2026      | Draw.io / AWS Architecture Icons|
+| 5   | - Biên soạn tài liệu đặc tả kỹ thuật (Technical Documentation), hướng dẫn cài đặt và vận hành hệ thống <br>                                                                                               | 27/11/2026   | 28/11/2026      | Tài liệu dự án nhóm           |
+| 6   | - Xây dựng nội dung đề xuất dự án (Proposal) và kịch bản trình bày Workshop chia sẻ giải pháp <br>                                                                                                         | 29/11/2026   | 29/11/2026      | Tài liệu dự án nhóm           |
 
 
 ### Kết quả đạt được tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hệ thống **LegalAI** vận hành ổn định dưới kịch bản kiểm thử chịu tải đồng thời và tuân thủ các tiêu chuẩn bảo mật trên AWS.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hoàn thành bộ sơ đồ kiến trúc chuẩn AWS mô tả chi tiết luồng xử lý dữ liệu, truy hồi vector và sinh câu trả lời.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Hoàn thiện tài liệu đặc tả kỹ thuật cùng bản thảo đầy đủ cho Proposal và tài liệu Workshop.

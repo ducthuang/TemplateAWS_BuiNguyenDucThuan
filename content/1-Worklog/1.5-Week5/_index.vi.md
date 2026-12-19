@@ -1,59 +1,32 @@
 ---
 title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
+date: 2026-09-23
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 5:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Thu thập, phân loại và chuẩn hóa kho dữ liệu văn bản pháp luật từ nhiều định dạng khác nhau.
+* Xây dựng quy trình trích xuất và làm sạch dữ liệu (Data Cleaning) tự động phục vụ hệ thống RAG.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------- |
+| 2   | - Tổng hợp và phân loại nguồn tài liệu pháp lý & quy định nội bộ dưới các định dạng PDF, Word (.docx) và TXT <br>                                                                                          | 23/09/2026   | 23/09/2026      | Kho tài liệu dự án LegalAI    |
+| 3   | - Nghiên cứu các thư viện trích xuất văn bản (`PyMuPDF`, `pdfplumber`, `python-docx`) <br> - Xử lý lỗi font chữ tiếng Việt, ký tự đặc biệt và header/footer thừa <br>                                      | 24/09/2026   | 24/09/2026      | Python Docs                   |
+| 4   | - Viết script tự động chuyển đổi toàn bộ tài liệu thô sang định dạng Markdown chuẩn hóa để giữ nguyên cấu trúc đề mục <br>                                                                                 | 25/09/2026   | 25/09/2026      | GitHub Repository             |
+| 5   | - Lưu trữ tập dữ liệu thô và dữ liệu đã làm sạch lên Amazon S3 để quản lý phiên bản tập trung cho nhóm <br>                                                                                                | 26/09/2026   | 26/09/2026      | AWS Management Console (S3)   |
+| 6   | - Kiểm tra chéo chất lượng văn bản sau khi trích xuất, đảm bảo không mất mát hoặc sai lệch nội dung điều khoản quan trọng <br>                                                                             | 27/09/2026   | 29/09/2026      | Kho tài liệu dự án LegalAI    |
 
 
 ### Kết quả đạt được tuần 5:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Hoàn thành bộ công cụ trích xuất và làm sạch văn bản tự động từ PDF, Word, TXT sang Markdown chuẩn hóa:
+  * Giữ nguyên cấu trúc phân cấp của văn bản pháp luật (Chương, Điều, Khoản)
+  * Loại bỏ triệt để dữ liệu nhiễu như số trang, watermark và tiêu đề lặp lại
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Chuẩn hóa toàn bộ kho dữ liệu pháp lý tiếng Việt và đồng bộ cả bản thô lẫn bản sạch lên **Amazon S3** phục vụ làm việc nhóm.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Kiểm chứng tính toàn vẹn của dữ liệu sau tiền xử lý, sẵn sàng cho bước phân đoạn văn bản (Chunking) và tạo Vector Embedding tiếp theo.

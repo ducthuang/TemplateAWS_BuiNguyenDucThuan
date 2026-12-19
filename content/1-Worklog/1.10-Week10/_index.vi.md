@@ -1,59 +1,30 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Rà soát chất lượng câu trả lời của hệ thống RAG, kiểm tra nguồn tham khảo và độ tin cậy của kết quả.
+* Phối hợp cải tiến cơ chế phản hồi người dùng, thống kê quản trị và xử lý các lỗi phát sinh trong quá trình tích hợp hệ thống.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------- |
+| 2   | - Rà soát chất lượng câu trả lời trên đa dạng kịch bản kiểm thử (câu hỏi tra cứu trực tiếp, câu hỏi tình huống, câu hỏi ngoài phạm vi dữ liệu) <br>                                                       | 16/11/2026   | 16/11/2026      | Hệ thống LegalAI Staging      |
+| 3   | - Kiểm tra tính chính xác của nguồn tham khảo đính kèm (tên văn bản, điều khoản trích dẫn) đối chiếu với văn bản gốc <br>                                                                                  | 17/11/2026   | 17/11/2026      | Kho tài liệu pháp lý          |
+| 4   | - Phối hợp với nhóm cải tiến cơ chế phản hồi người dùng (đánh giá Thích/Không thích, góp ý chi tiết) và lưu trữ dữ liệu phục vụ theo dõi chất lượng <br>                                                    | 18/11/2026   | 19/11/2026      | GitHub Repository             |
+| 5   | - Hoàn thiện luồng thống kê trên trang quản trị (Admin Dashboard): tổng số lượt truy vấn, tỷ lệ hài lòng và danh sách tài liệu được tra cứu nhiều <br>                                                     | 20/11/2026   | 20/11/2026      | GitHub Repository             |
+| 6   | - Xử lý các lỗi phát sinh trong quá trình tích hợp hệ thống (timeout khi gọi Amazon Bedrock, giới hạn tần suất request, xử lý ngoại lệ khi không tìm thấy tài liệu phù hợp) <br>                          | 21/11/2026   | 22/11/2026      | AWS CloudWatch / Logs         |
 
 
 ### Kết quả đạt được tuần 10:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Đảm bảo độ tin cậy và tính minh bạch cao cho câu trả lời: mọi phản hồi đều đính kèm trích dẫn điều khoản chính xác và tự động từ chối trả lời khi thiếu căn cứ pháp lý.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Hoàn thiện cơ chế ghi nhận phản hồi người dùng và hệ thống thống kê quản trị trực quan trên Admin Dashboard.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Xử lý triệt để các lỗi ngoại lệ trong quá trình tích hợp giữa Backend, Qdrant Cloud và Amazon Bedrock.
