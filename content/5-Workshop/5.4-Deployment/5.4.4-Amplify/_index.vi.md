@@ -179,4 +179,15 @@ Trong Amplify Hosting, chọn [triển khai thủ công không qua Git](https://
 
 Sao chép địa chỉ web dạng `https://ten-nhanh.ma-ung-dung.amplifyapp.com` vào danh sách nguồn được phép của API Gateway, không kèm đường dẫn hay dấu gạch chéo cuối. Thử lại trong trình duyệt. Nếu đổi biến công khai, hãy build và tải lại gói web.
 
-**Tiếp theo** · [5.5 · Kiểm thử và sửa lỗi]({{< relref "/5-Workshop/5.5-Validation" >}})
+## Kiểm tra trạng thái triển khai
+
+Trong **All apps**, tìm ứng dụng vừa tạo và kiểm tra trạng thái **Deployed**. Mở đường dẫn của ứng dụng để thử đăng nhập và gửi một câu hỏi. Bài thực hành dùng gói `site.zip` nên tên nhánh có thể khác ảnh dự án bên dưới.
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img class="border" src="../../../../5-workshop/5.4-deployment/5.4.4-amplify/legalai-amplify.png" alt="Thẻ ứng dụng LegalAI trên AWS Amplify hiển thị Deployed và nhánh production là main." loading="lazy" style="width: 100%; height: auto; margin: 0 auto .5rem;">
+  <figcaption><em>Hình 5.4.4 · AWS Amplify đã triển khai giao diện LegalAI trên nhánh <code>main</code>.</em></figcaption>
+</figure>
+
+**Tiếp theo** · [5.4.5 · Cấu hình tên miền với Amazon Route 53 (tùy chọn)]({{< relref "/5-Workshop/5.4-Deployment/5.4.5-Route53" >}})
+
+**Dùng địa chỉ Amplify** · [5.5 · Kiểm thử và sửa lỗi]({{< relref "/5-Workshop/5.5-Validation" >}})

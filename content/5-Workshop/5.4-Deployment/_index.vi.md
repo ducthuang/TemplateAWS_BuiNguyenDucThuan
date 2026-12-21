@@ -16,6 +16,7 @@ aliases: ["/5-workshop/5.4-s3-onprem/"]
 - [5.4.2 · Viết FastAPI và triển khai Lambda]({{< relref "/5-Workshop/5.4-Deployment/5.4.2-Lambda" >}})
 - [5.4.3 · Kết nối API Gateway]({{< relref "/5-Workshop/5.4-Deployment/5.4.3-HTTP-API" >}})
 - [5.4.4 · Viết giao diện Next.js và đưa lên Amplify]({{< relref "/5-Workshop/5.4-Deployment/5.4.4-Amplify" >}})
+- [5.4.5 · Cấu hình tên miền với Amazon Route 53 (tùy chọn)]({{< relref "/5-Workshop/5.4-Deployment/5.4.5-Route53" >}})
 
 ## Phân chia thông tin cấu hình
 

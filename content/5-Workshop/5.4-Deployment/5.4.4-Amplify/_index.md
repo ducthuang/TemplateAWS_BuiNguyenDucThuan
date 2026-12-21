@@ -179,4 +179,15 @@ In Amplify Hosting, choose a [manual deployment without Git](https://docs.aws.am
 
 Add the website origin, such as `https://branch.app-id.amplifyapp.com`, to API Gateway’s allowed origins without any path or trailing slash. Test again in the browser. Rebuild and upload a fresh archive whenever public variables change.
 
-**Next** · [5.5 · Test and troubleshoot]({{< relref "/5-Workshop/5.5-Validation" >}})
+## Check the deployment status
+
+Find your app under **All apps** and check for **Deployed**. Open the app URL, sign in and ask a question. The workshop uses a manual `site.zip` upload, so your branch name may differ from the one shown below.
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img class="border" src="./legalai-amplify.png" alt="The LegalAI app card on AWS Amplify shows Deployed and lists main as the production branch." loading="lazy" style="width: 100%; height: auto; margin: 0 auto .5rem;">
+  <figcaption><em>Figure 5.4.4 · AWS Amplify shows the deployed LegalAI website on the <code>main</code> branch.</em></figcaption>
+</figure>
+
+**Next** · [5.4.5 · Configure a custom domain with Amazon Route 53 (optional)]({{< relref "/5-Workshop/5.4-Deployment/5.4.5-Route53" >}})
+
+**Keep the Amplify URL** · [5.5 · Test and troubleshoot]({{< relref "/5-Workshop/5.5-Validation" >}})

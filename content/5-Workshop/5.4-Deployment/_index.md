@@ -16,6 +16,7 @@ You can now ask questions in the terminal. Next, restrict access, build an API, 
 - [5.4.2 · Build FastAPI and deploy Lambda]({{< relref "/5-Workshop/5.4-Deployment/5.4.2-Lambda" >}})
 - [5.4.3 · Connect API Gateway]({{< relref "/5-Workshop/5.4-Deployment/5.4.3-HTTP-API" >}})
 - [5.4.4 · Build the Next.js website and host it on Amplify]({{< relref "/5-Workshop/5.4-Deployment/5.4.4-Amplify" >}})
+- [5.4.5 · Configure a custom domain with Amazon Route 53 (optional)]({{< relref "/5-Workshop/5.4-Deployment/5.4.5-Route53" >}})
 
 ## Decide where configuration belongs
 

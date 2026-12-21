@@ -92,6 +92,17 @@ Tạo chính sách trong IAM theo mẫu dưới đây. Thay `ACCOUNT_ID` bằng 
 
 Chính sách này chỉ cấp quyền gọi mô hình. Người thực hiện triển khai còn cần quyền tạo tài nguyên của bài và chuyển vai trò thực thi cho Lambda. Xem [cơ chế suy luận liên vùng của Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html) trước khi gửi dữ liệu.
 
+## Theo dõi chi phí với AWS Budgets
+
+Trước khi gọi mô hình trên Bedrock, mở **Billing and Cost Management → Budgets** và [tạo ngân sách chi phí theo tháng](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html). Chọn số tiền phù hợp với buổi thực hành, đặt ngưỡng cảnh báo và nhập email nhận thông báo. Nếu trạng thái còn là **Pending**, hãy mở thư xác minh và xác nhận địa chỉ.
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img class="border" src="../../../5-workshop/5.2-prerequisites/legalai-budgets.png" alt="Ngân sách legalai-demo hiển thị chi phí thực tế 4,09 USD và dự báo 5,94 USD trên mức 10 USD mỗi tháng." loading="lazy" style="width: 100%; height: auto; margin: 0 auto .5rem;">
+  <figcaption><em>Hình 5.2.1 · Ngân sách hằng tháng của LegalAI trên AWS Budgets.</em></figcaption>
+</figure>
+
+Tại thời điểm chụp, LegalAI đã dùng **4,09 USD** trong ngân sách **10 USD**. Con số **5,94 USD** là dự báo cho cả tháng. Cảnh báo qua email giúp bạn theo dõi chi phí, dịch vụ vẫn có thể tiếp tục phát sinh phí sau khi vượt ngưỡng.
+
 ## Tạo tệp cấu hình
 
 **`api/.env.example`**

@@ -92,6 +92,17 @@ Create an IAM policy from this example. Replace `ACCOUNT_ID` with the account ID
 
 This policy covers model calls only. The operator also needs permission to create lab resources and pass the execution role to Lambda. Review [Bedrock cross-Region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html) before sending data.
 
+## Track costs with AWS Budgets
+
+Before calling a Bedrock model, open **Billing and Cost Management → Budgets** and [create a monthly cost budget](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html). Choose an amount for your lab, set an alert threshold and enter a recipient email address. If the status is **Pending**, open the verification email and confirm the address.
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img class="border" src="./legalai-budgets.png" alt="The legalai-demo budget shows $4.09 in actual costs and a $5.94 forecast against a $10 monthly budget." loading="lazy" style="width: 100%; height: auto; margin: 0 auto .5rem;">
+  <figcaption><em>Figure 5.2.1 · Monthly budget for LegalAI in AWS Budgets.</em></figcaption>
+</figure>
+
+At the time of the screenshot, LegalAI had spent **$4.09** of its **$10** budget. The **$5.94** figure is the forecast for the full month. Email alerts help you track spending. Services can continue to incur charges after you cross the threshold.
+
 ## Create the configuration file
 
 **`api/.env.example`**

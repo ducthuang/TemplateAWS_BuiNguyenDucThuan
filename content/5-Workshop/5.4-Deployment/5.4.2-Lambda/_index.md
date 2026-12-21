@@ -119,4 +119,13 @@ aws lambda wait function-active-v2 --function-name $name --region $region
 
 Under Lambda → Configuration → Environment variables, fill in the seven names from `api/.env.example` with your actual values, replacing `QDRANT_KEY` with a read-only key for the collection. Leave static AWS keys out of the function. Wait for the configuration update before connecting HTTP.
 
+## Check the function in AWS Lambda
+
+Open the Lambda function list in `us-east-1`, find `handbook-lab` and check the **Package type** column. **Image** indicates that the function uses the container image you pushed to Amazon ECR.
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img class="border" src="./legalai-lambda.png" alt="The AWS Lambda function list shows legalai-rag with the Image package type." loading="lazy" style="width: 100%; height: auto; margin: 0 auto .5rem;">
+  <figcaption><em>Figure 5.4.2 · LegalAI uses <code>legalai-rag</code> to handle RAG requests. The workshop function is named <code>handbook-lab</code>.</em></figcaption>
+</figure>
+
 **Next** · [5.4.3 · Connect API Gateway]({{< relref "/5-Workshop/5.4-Deployment/5.4.3-HTTP-API" >}})

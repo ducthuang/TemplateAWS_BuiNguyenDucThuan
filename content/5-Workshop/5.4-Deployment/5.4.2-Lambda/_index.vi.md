@@ -119,4 +119,13 @@ aws lambda wait function-active-v2 --function-name $name --region $region
 
 Trong Lambda → Configuration → Environment variables, nhập bảy biến theo tệp `api/.env.example` với giá trị đã điền, nhưng thay `QDRANT_KEY` bằng khóa chỉ đọc cho collection đã tạo. Không khai báo khóa AWS tĩnh. Đợi cấu hình cập nhật xong rồi chuyển sang bước kết nối HTTP.
 
+## Kiểm tra hàm trên AWS Lambda
+
+Mở danh sách hàm Lambda tại `us-east-1`, tìm `handbook-lab` và kiểm tra cột **Package type**. Giá trị **Image** cho biết hàm dùng container image mà bạn đã đẩy lên Amazon ECR.
+
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img class="border" src="../../../../5-workshop/5.4-deployment/5.4.2-lambda/legalai-lambda.png" alt="Danh sách hàm trên AWS Lambda hiển thị legalai-rag với kiểu đóng gói Image." loading="lazy" style="width: 100%; height: auto; margin: 0 auto .5rem;">
+  <figcaption><em>Hình 5.4.2 · Dự án LegalAI dùng hàm <code>legalai-rag</code> để xử lý yêu cầu RAG. Bài thực hành đặt tên hàm là <code>handbook-lab</code>.</em></figcaption>
+</figure>
+
 **Tiếp theo** · [5.4.3 · Kết nối API Gateway]({{< relref "/5-Workshop/5.4-Deployment/5.4.3-HTTP-API" >}})
