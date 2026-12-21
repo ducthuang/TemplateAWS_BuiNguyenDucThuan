@@ -6,30 +6,31 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-During my internship at **Amazon Web Services Vietnam Co., Ltd. (AWS First Cloud AI Journey program)** from **August 26, 2026** to **December 5, 2026**, I had the opportunity to learn, practice, and apply the Data Science knowledge acquired at **Nguyen Tat Thanh University** to a real-world working environment.  
-I participated in **developing the LegalAI project (an enterprise legal and HR information retrieval platform built on Retrieval-Augmented Generation)**, through which I improved my skills in **AWS cloud architecture (VPC, IAM, Lambda, API Gateway, Amplify, Bedrock), text data preprocessing, vector database management with Qdrant, technical reporting, and presentation**.  
+I interned at **Amazon Web Services Vietnam Co., Ltd.** through **AWS First Cloud AI Journey** from **August 26 to December 5, 2026**. Building **LegalAI** with my team gave me a chance to apply what I had learned about data science at **Nguyen Tat Thanh University** to Vietnamese documents.
 
-In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.
+Testing LegalAI taught me how to trace an incorrect answer back to its cause. I first checked whether Qdrant had found the right clause. If it had, I compared Nova Lite’s answer with the original text to see where the model might have misread it.
 
-To objectively reflect on my internship period, I would like to evaluate myself based on the following criteria:
+I looked up documentation on my own, discussed problems with teammates and worked to meet deadlines. I still need practice presenting results. In progress updates, I want to explain how a problem affects users before getting into technical details.
 
-| No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
-| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ☐    | ✅    | ☐       |
-| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ☐    | ✅    | ☐       |
-| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ✅    | ☐    | ☐       |
-| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ✅    | ☐    | ☐       |
-| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ✅    | ☐    | ☐       |
-| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ✅    | ☐    | ☐       |
-| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐    | ☐    | ✅       |
-| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ☐    | ✅    | ☐       |
-| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅    | ☐    | ☐       |
-| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ☐    | ✅    | ☐       |
-| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅    | ☐    | ☐       |
-| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅    | ☐    | ☐       |
+### How I rated my work
 
-### Needs Improvement
+| No. | Criteria | Description | Good | Fair | Average |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Technical skills | Apply relevant knowledge and tools to complete tasks. | ☐ | ✅ | ☐ |
+| 2 | Learning | Put new knowledge into practice. | ☐ | ✅ | ☐ |
+| 3 | Initiative | Seek out resources and volunteer for tasks. | ✅ | ☐ | ☐ |
+| 4 | Responsibility | Meet deadlines and check work before handing it over. | ✅ | ☐ | ☐ |
+| 5 | Discipline | Follow schedules, rules and agreed procedures. | ✅ | ☐ | ☐ |
+| 6 | Openness to feedback | Act on feedback and improve how I work. | ✅ | ☐ | ☐ |
+| 7 | Communication | Explain ideas and report progress clearly. | ☐ | ☐ | ✅ |
+| 8 | Teamwork | Coordinate with teammates on shared tasks. | ☐ | ✅ | ☐ |
+| 9 | Professional conduct | Treat colleagues, partners and the workplace with respect. | ✅ | ☐ | ☐ |
+| 10 | Problem solving | Identify causes and suggest solutions. | ☐ | ✅ | ☐ |
+| 11 | Project contributions | Suggest improvements and contribute to team results. | ✅ | ☐ | ☐ |
+| 12 | Overall | Assess my work across the internship. | ✅ | ☐ | ☐ |
 
-* Enhance communication skills in both daily interactions and professional contexts, including presenting technical ideas clearly and reporting progress concisely
-* Strengthen cross-team collaboration and coordination when integrating cloud services with Backend and Frontend modules
-* Improve systemic problem-solving thinking and deepen hands-on expertise in AWS cloud optimization and root-cause analysis
+### What I want to improve
+
+* **Communication.** I will summarize what I did, what I tested and where I need help. When discussing a wrong answer, I will show the team a sample question and the source passage.
+* **Teamwork.** Before connecting the interface to the API, I will agree with my teammates on the request and response formats and what users should see when a request fails.
+* **Troubleshooting.** I want to practice reading CloudWatch logs and timing Qdrant searches and Bedrock calls separately so I can decide which step to improve first.

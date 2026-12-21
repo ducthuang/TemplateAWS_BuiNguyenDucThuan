@@ -6,25 +6,20 @@ chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-### Mục tiêu tuần 11:
+### Mục tiêu
 
-* Kiểm thử toàn diện hiệu năng, độ ổn định và tính bảo mật của hệ thống **LegalAI**.
-* Biên soạn tài liệu kỹ thuật, sơ đồ kiến trúc AWS và chuẩn bị nội dung Proposal, Workshop.
+Trước khi bàn giao, nhóm cần biết LegalAI phản hồi thế nào khi nhiều người hỏi cùng lúc. Tôi cũng rà lại những quyền ứng dụng cần và ghi lại cách vận hành hệ thống.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------- |
-| 2   | - Thực hiện kiểm thử tải (Load Testing) để đánh giá độ ổn định và thời gian phản hồi khi có nhiều người dùng truy vấn đồng thời <br>                                                                       | 23/11/2026   | 23/11/2026      | Công cụ kiểm thử hiệu năng    |
-| 3   | - Rà soát cấu hình bảo mật trên AWS (quyền hạn IAM, quản lý biến môi trường, bảo vệ API Key của Amazon Bedrock và Qdrant Cloud) <br>                                                                        | 24/11/2026   | 24/11/2026      | AWS Security Best Practices   |
-| 4   | - Thiết kế hoàn chỉnh sơ đồ kiến trúc hệ thống (Architecture Diagram) thể hiện rõ luồng dữ liệu qua các dịch vụ AWS và Qdrant Cloud <br>                                                                   | 25/11/2026   | 26/11/2026      | Draw.io / AWS Architecture Icons|
-| 5   | - Biên soạn tài liệu đặc tả kỹ thuật (Technical Documentation), hướng dẫn cài đặt và vận hành hệ thống <br>                                                                                               | 27/11/2026   | 28/11/2026      | Tài liệu dự án nhóm           |
-| 6   | - Xây dựng nội dung đề xuất dự án (Proposal) và kịch bản trình bày Workshop chia sẻ giải pháp <br>                                                                                                         | 29/11/2026   | 29/11/2026      | Tài liệu dự án nhóm           |
+### Công việc trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | Gửi nhiều truy vấn đồng thời, theo dõi thời gian phản hồi và độ ổn định của hệ thống. | 23/11/2026 | 23/11/2026 | Công cụ kiểm thử hiệu năng |
+| 3 | Rà lại quyền IAM, biến môi trường và cách quản lý thông tin truy cập Bedrock và Qdrant Cloud. | 24/11/2026 | 24/11/2026 | AWS Security Best Practices |
+| 4 | Vẽ sơ đồ thể hiện đường đi của dữ liệu giữa các dịch vụ AWS và Qdrant Cloud. | 25/11/2026 | 26/11/2026 | Draw.io / AWS Architecture Icons |
+| 5 | Viết tài liệu kỹ thuật và hướng dẫn cài đặt, vận hành LegalAI. | 27/11/2026 | 28/11/2026 | Tài liệu dự án nhóm |
+| 6 | Soạn bản đề xuất dự án và sắp xếp các bước thực hành cho workshop. | 29/11/2026 | 29/11/2026 | Tài liệu dự án nhóm |
 
-### Kết quả đạt được tuần 11:
+### Kết quả
 
-* Hệ thống **LegalAI** vận hành ổn định dưới kịch bản kiểm thử chịu tải đồng thời và tuân thủ các tiêu chuẩn bảo mật trên AWS.
-
-* Hoàn thành bộ sơ đồ kiến trúc chuẩn AWS mô tả chi tiết luồng xử lý dữ liệu, truy hồi vector và sinh câu trả lời.
-
-* Hoàn thiện tài liệu đặc tả kỹ thuật cùng bản thảo đầy đủ cho Proposal và tài liệu Workshop.
+LegalAI hoạt động ổn định trong kịch bản thử tải của nhóm. Sơ đồ trong tài liệu bàn giao giúp người đọc hình dung cách nạp tài liệu và cách hệ thống tìm nguồn khi có câu hỏi.

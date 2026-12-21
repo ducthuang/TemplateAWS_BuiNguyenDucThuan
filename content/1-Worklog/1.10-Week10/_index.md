@@ -6,25 +6,20 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-### Week 10 Objectives:
+### Goal
 
-* Audit RAG response quality, verify source reference accuracy, and ensure high reliability across edge cases.
-* Enhance the user feedback mechanism, administrative analytics, and system integration error handling.
+I focused on two cases that were easy to miss. The system could cite the right document but the wrong clause, or give an answer when the documents offered too little evidence.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                    | Start Date | Completion Date | Reference Material              |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ------------------------------- |
-| 2   | - Review RAG response quality across diverse test scenarios (direct legal lookups, situational questions, and out-of-scope queries) <br>                                                               | 11/16/2026 | 11/16/2026      | LegalAI Staging Environment     |
-| 3   | - Verify the accuracy of attached source citations (document names, articles, and clauses) against original legal texts <br>                                                                            | 11/17/2026 | 11/17/2026      | Vietnamese Legal Corpus         |
-| 4   | - Collaborate with teammates to refine the user feedback feature (Like/Dislike ratings and comments) and persist feedback logs for quality tracking <br>                                                | 11/18/2026 | 11/19/2026      | GitHub Repository               |
-| 5   | - Finalize administrative analytics workflows on the Admin Dashboard (total queries, user satisfaction rate, and most-referenced legal documents) <br>                                                  | 11/20/2026 | 11/20/2026      | GitHub Repository               |
-| 6   | - Resolve integration exceptions and edge-case errors (Amazon Bedrock API timeouts, rate-limit handling, and graceful fallback responses when no matching document is found) <br>                        | 11/21/2026 | 11/22/2026      | AWS CloudWatch / System Logs    |
+### Work this week
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | Tested direct lookups, scenario questions and queries outside the collection. | 11/16/2026 | 11/16/2026 | LegalAI Staging Environment |
+| 3 | Checked the document title, article number and quoted text against the original. | 11/17/2026 | 11/17/2026 | Vietnamese Legal Corpus |
+| 4 | Worked with the team to record positive and negative ratings and written comments. | 11/18/2026 | 11/19/2026 | GitHub Repository |
+| 5 | Updated the dashboard to show query volume, satisfaction ratings and the most frequently consulted documents. | 11/20/2026 | 11/20/2026 | GitHub Repository |
+| 6 | Handled Bedrock timeouts, request rate limits and searches that returned no relevant passages. | 11/21/2026 | 11/22/2026 | AWS CloudWatch / System Logs |
 
-### Week 10 Achievements:
+### Results
 
-* Ensured high system trustworthiness and transparency: every answer includes verifiable legal citations, and the system gracefully declines out-of-scope queries without fabricating information.
-
-* Completed the end-to-end user feedback loop and administrative monitoring statistics on the Admin Dashboard.
-
-* Hardened system stability by resolving integration bugs and implementing structured exception handling for cloud API calls.
+In tests where the search found no supporting text, the app told the user it lacked enough information to answer. We could also use ratings and comments to decide which answers needed closer review.

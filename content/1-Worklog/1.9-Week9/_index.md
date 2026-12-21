@@ -6,27 +6,20 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-### Week 9 Objectives:
+### Goal
 
-* Integrate **Amazon Bedrock** into the production RAG pipeline using **Amazon Titan Text Embeddings V2** and **Amazon Nova Lite**.
-* Improve document retrieval strategies to maximize context relevance and response precision.
+Changing the embedding model meant processing the document collection again so I could compare each passage with a question. I then checked the Vietnamese answers against the source text.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                    | Start Date | Completion Date | Reference Material              |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ------------------------------- |
-| 2   | - Integrate **Amazon Titan Text Embeddings V2** via Bedrock API to generate dense vector embeddings for legal documents and user queries <br> - Re-index the entire legal corpus onto Qdrant Cloud under the new vector space <br> | 11/09/2026 | 11/10/2026      | AWS Bedrock Documentation       |
-| 3   | - Integrate **Amazon Nova Lite** as the primary LLM for response generation <br> - Fine-tune inference hyperparameters (`temperature`, `top_p`, `max_tokens`) for concise, legally accurate answers <br> | 11/11/2026 | 11/11/2026      | AWS Bedrock Documentation       |
-| 4   | - Enhance document retrieval algorithms by combining Metadata Filtering with tuned Cosine Similarity score thresholds <br>                                                                              | 11/12/2026 | 11/13/2026      | Qdrant Documentation            |
-| 5   | - Evaluate the relevance of retrieved document chunks (Context Relevance) and cross-check generated answers from Nova Lite against source texts <br>                                                     | 11/14/2026 | 11/14/2026      | Internal Test Suite             |
-| 6   | - Optimize asynchronous API execution (`async`) when invoking Amazon Bedrock to minimize response latency on the web interface <br>                                                                     | 11/15/2026 | 11/15/2026      | GitHub Repository               |
+### Work this week
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | Used Amazon Titan Text Embeddings V2 for both documents and queries and rebuilt the index in Qdrant Cloud. | 11/09/2026 | 11/10/2026 | AWS Bedrock Documentation |
+| 3 | Connected Amazon Nova Lite and varied `temperature`, `top_p` and `max_tokens` to adjust the wording and length of answers. | 11/11/2026 | 11/11/2026 | AWS Bedrock Documentation |
+| 4 | Combined metadata filters with a similarity threshold to exclude less relevant passages. | 11/12/2026 | 11/13/2026 | Qdrant Documentation |
+| 5 | Read the retrieved passages and compared Nova Lite’s answers with the originals. | 11/14/2026 | 11/14/2026 | Internal Test Suite |
+| 6 | Adjusted asynchronous calls to Bedrock to reduce waiting time. | 11/15/2026 | 11/15/2026 | GitHub Repository |
 
-### Week 9 Achievements:
+### Results
 
-* Successfully migrated the core AI engine to **Amazon Bedrock**, leveraging **Titan Text Embeddings V2** for vectorization and **Amazon Nova Lite** for response generation.
-
-* Significantly improved retrieval precision and Vietnamese response quality through:
-  * Metadata filtering combined with similarity score thresholding
-  * Strict inference parameter tuning to eliminate off-topic or ungrounded elaborations
-
-* Reduced end-to-end query latency by implementing asynchronous Bedrock API calls.
+On the test questions, the selected passages were more relevant and the Vietnamese answers were shorter. Asynchronous Bedrock calls also reduced the wait in the web app.

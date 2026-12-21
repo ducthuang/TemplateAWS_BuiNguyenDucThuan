@@ -6,98 +6,83 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# LegalAI: Enterprise Legal & HR Retrieval-Augmented Generation Platform
-## A Serverless AWS Solution for Accurate Vietnamese Legal Information Retrieval
+# LegalAI – Looking up Vietnamese laws and HR policies
 
-### 1. Executive Summary
-**LegalAI** is an intelligent legal and internal human resources information retrieval platform developed during the AWS First Cloud AI Journey internship. Designed to eliminate time-consuming manual searches across dense Vietnamese regulatory and corporate policy documents, the platform combines a **Retrieval-Augmented Generation (RAG)** pipeline with a modern serverless web architecture. By leveraging **AWS Amplify**, **Amazon API Gateway**, **AWS Lambda**, and **Amazon Bedrock** (utilizing **Titan Text Embeddings V2** and **Amazon Nova Lite**) alongside **Qdrant Cloud** and **Supabase PostgreSQL**, LegalAI delivers fast, context-grounded answers with transparent source citations while maintaining low operational costs.
+### 1. Project idea
 
-### 2. Problem Statement
-#### What’s the Problem?
-Employees, HR teams, and legal staff frequently spend hours manually searching through hundreds of pages of Vietnamese legal documents, labor codes, and internal company regulations (stored across disparate PDF, Word, and text files) to answer routine compliance or policy questions. Traditional keyword-based search lacks semantic understanding, while standalone Large Language Models (LLMs) suffer from hallucinations, outdated legal knowledge, and an inability to cite exact articles or clauses.
+When an employee asks “Where do I submit a leave request?”, a useful answer tells them where to send the form and points them to the relevant policy. That is what our team set out to build with **LegalAI** during the **AWS First Cloud AI Journey** internship.
 
-#### The Solution
-LegalAI addresses these challenges through a structured RAG architecture hosted on AWS:
-* **Frontend & Routing**: Built as a responsive web application hosted on **AWS Amplify** (backed by **Amazon CloudFront** CDN) and mapped to a custom domain via **Amazon Route 53**.
-* **Authentication & Data Persistence**: Manages user sessions, conversation history, and administrative metadata using **Supabase PostgreSQL**, secured with **OTP Email** verification.
-* **Serverless RAG Orchestration**: User chat requests pass through **Amazon API Gateway (REST API)** to **AWS Lambda**, which embeds the query via **Amazon Bedrock (Titan Text Embeddings V2)**, retrieves the top relevant legal chunks from **Qdrant Cloud Vector Database**, and synthesizes an accurate, cited answer using **Amazon Bedrock (Nova Lite)**.
-* **Governance & Observability**: Secured with fine-grained **AWS IAM** execution permissions and monitored end-to-end with **Amazon CloudWatch**.
+Users ask questions in Vietnamese. LegalAI finds relevant passages and uses them to draft an answer. This approach is called **retrieval-augmented generation (RAG)**.
 
-#### Benefits and Return on Investment
-* **High Accuracy & Trust**: Grounds every response strictly in verified legal documents with explicit citations (Document Name, Chapter, Article, Clause), preventing AI hallucinations.
-* **Operational Efficiency**: Reduces legal and HR policy lookup times from hours to seconds, freeing staff from repetitive manual inquiries.
-* **Cost-Effective Serverless Scaling**: Pay-per-use pricing across Lambda, API Gateway, and Bedrock keeps monthly infrastructure costs minimal (under $3–$5/month for light-to-moderate internal usage) with zero idle server overhead.
+### 2. Why build LegalAI?
 
-### 3. Solution Architecture
-The platform employs an event-driven, serverless AWS architecture integrated with managed vector and relational databases to separate web presentation, authentication, and AI retrieval workloads. The end-to-end request flow is illustrated below:
+Legal texts and internal policies often sit in separate PDF, Word and TXT files. Someone looking for “time off” may miss a section called “annual leave” if they search only for those exact words.
 
-![LegalAI System Architecture](/images/2-Proposal/legalai_architecture.png)
+We propose searching by meaning. Below the answer, readers can check the document title, chapter, article and clause. If the available text does not support an answer, the app will say so and suggest contacting HR or the legal team.
 
-#### AWS Services Used
-* **Amazon Route 53**: Manages DNS routing for the custom application domain (`legalai.id.vn`).
-* **AWS Amplify Hosting & Amazon CloudFront**: Builds, deploys, and delivers the frontend web application globally with low latency and SSL/TLS encryption.
-* **Amazon API Gateway**: Exposes a secure REST API endpoint (`RAG REST API`) bridging the frontend application and the serverless AI backend.
-* **AWS Lambda**: Orchestrates the core RAG workflow—processing user queries, calling embedding and generation models, querying Qdrant Cloud, and formatting cited responses.
-* **Amazon Bedrock**: Provides serverless access to foundation models, specifically **Titan Text Embeddings V2** for semantic query/document vectorization and **Amazon Nova Lite** for fast, grounded Vietnamese answer generation.
-* **AWS IAM**: Enforces the Principle of Least Privilege via dedicated Lambda execution roles to securely authorize calls to Bedrock and CloudWatch.
-* **Amazon CloudWatch**: Captures execution logs, tracks API latency, and monitors system errors for troubleshooting.
+### 3. System architecture
 
-#### External & Supporting Components
-* **Qdrant Cloud Vector Database**: Stores dense vector embeddings and structured legal metadata payloads for high-speed Cosine Similarity search.
-* **Supabase PostgreSQL**: Persists user profiles, conversation threads, chat history, and user feedback metadata.
-* **OTP Email Service**: Handles passwordless one-time passcode verification during user registration and login.
+![LegalAI system architecture](sodokientruclegalai.png)
 
-### 4. Technical Implementation
-#### Implementation Phases
-The project follows four structured engineering phases across the 12-week internship:
-1. **Requirements Analysis & Architecture Design (Weeks 2–4)**: Define legal retrieval requirements, benchmark Vietnamese embedding/LLM models, and design the AWS serverless + Qdrant architecture.
-2. **Data Preprocessing & Vector Indexing (Weeks 5–7)**: Extract and clean raw PDF, DOCX, and TXT legal corpora into structured Markdown, apply structure-aware chunking by Article/Clause with rich metadata, and index vectors into Qdrant.
-3. **Cloud Integration & RAG Optimization (Weeks 8–10)**: Migrate AI inference to **Amazon Bedrock** (Titan Embeddings V2 & Nova Lite), connect AWS Lambda with Qdrant Cloud and API Gateway, integrate Supabase PostgreSQL and Amplify hosting, and implement user feedback/admin analytics.
-4. **Testing, Security Hardening & Handover (Weeks 11–12)**: Perform concurrency load testing, audit IAM permissions and API key security, finalize technical documentation, and deliver the live demo.
+#### From opening the website to receiving an answer
 
-#### Technical Requirements
-* **Data Pipeline**: Python (`PyMuPDF`, `python-docx`, `boto3`, `qdrant-client`) for automated text cleaning, metadata extraction, and vector upserts.
-* **Cloud Backend**: Python-based AWS Lambda runtime configured with sufficient memory/timeout settings for Bedrock API calls, exposed via API Gateway with CORS and throttling controls.
-* **Frontend & Database**: Modern web application deployed via AWS Amplify CI/CD, connected to Supabase PostgreSQL for state management and OTP email authentication.
+1. The user visits `legalai.id.vn`. **Amazon Route 53** manages the domain. **AWS Amplify Hosting** deploys the website and **Amazon CloudFront** delivers it over HTTPS.
+2. The user signs in with a one-time passcode (OTP) sent by email. **Supabase PostgreSQL** stores account details, conversations and feedback.
+3. **Amazon API Gateway** receives the question through a REST API and passes it to **AWS Lambda**. Lambda calls **Titan Text Embeddings V2** on **Amazon Bedrock** to turn the question into a vector.
+4. **Qdrant Cloud** compares the question vector with the document vectors using cosine similarity. It returns the closest passages and their source details.
+5. Lambda sends the question and selected passages to **Amazon Nova Lite** on Bedrock. The website displays the answer alongside the sources so readers can check the wording.
 
-### 5. Timeline & Milestones
-* **Month 1 (Weeks 1–4)**: AWS core infrastructure onboarding (VPC, IAM, EC2, S3), LegalAI project kickoff, and LLM/RAG architectural research.
-* **Month 2 (Weeks 5–8)**: Legal corpus cleaning and Markdown conversion, Article/Clause chunking with metadata, Qdrant vector database setup, and Amazon Bedrock integration design.
-* **Month 3 (Weeks 9–12)**: Production deployment of Titan Embeddings V2 & Nova Lite, Amplify + Route 53 + API Gateway full-stack integration, response quality auditing, load testing, and final project presentation.
+We use **AWS IAM** to give Lambda only the permissions it needs for each task. When the app slows down or a request fails, we review logs and response times in **Amazon CloudWatch**.
 
-### 6. Budget Estimation
-You can review the detailed cloud cost estimate on the [AWS Pricing Calculator](https://calculator.aws/) or download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+### 4. Implementation
 
-#### Estimated Monthly Infrastructure Costs (Light-to-Moderate Workload)
-* **AWS Amplify Hosting & CloudFront**: ~$0.50/month (build minutes, static hosting, and data transfer).
-* **Amazon Route 53**: $0.50/month (1 Hosted Zone).
-* **Amazon API Gateway (REST API)**: ~$0.04/month (~10,000 requests).
-* **AWS Lambda**: $0.00/month (covered within AWS Free Tier: 1M requests and 400,000 GB-seconds/month).
-* **Amazon Bedrock (Titan Embeddings V2 & Nova Lite)**: ~$1.50 – $2.50/month (pay-per-token pricing based on ~10,000 queries and context tokens).
-* **Amazon CloudWatch**: $0.00/month (covered within Free Tier for basic logs and metrics).
-* **Qdrant Cloud & Supabase PostgreSQL**: $0.00/month (Free Tier clusters suitable for MVP and thesis scale).
+#### Preparing the documents
 
-**Estimated Total**: **~$2.54 – $3.54 USD/month** (~$30.48 – $42.48 USD/12 months).
+We use Python with `PyMuPDF` and `python-docx` to read PDF and Word documents. We convert these documents and the TXT files to Markdown. The script removes repeated headers, splits the text by article and clause, and keeps the source details with each passage.
 
-### 7. Risk Assessment
-#### Risk Matrix
-* **LLM Hallucination or Inaccurate Legal Citations**: High impact, medium probability.
-* **Third-Party Cloud Latency / API Timeouts (Bedrock or Qdrant Cloud)**: Medium impact, low probability.
-* **Unexpected Token Spend / Cost Overruns**: Medium impact, low probability.
+We call Titan through `boto3` to create vectors and write them to Qdrant Cloud using `qdrant-client`. When a policy changes, we can update the affected passages and rebuild the index.
 
-#### Mitigation Strategies
-* **Hallucination Control**: Enforce strict system prompts instructing Nova Lite to answer *only* from retrieved context, apply Cosine Similarity score thresholds, and attach verifiable metadata citations to every chunk.
-* **Latency & Availability**: Implement asynchronous API calls in Lambda, optimize chunk sizes to reduce input token counts, and configure proper timeout/retry logic with CloudWatch alarms.
-* **Cost Governance**: Set up **AWS Budgets** alerts, restrict API Gateway rate limits/throttling, and cap `max_tokens` per response.
+#### Connecting the application
 
-#### Contingency Plans
-* Return a graceful fallback message advising users to consult HR/Legal personnel directly if Qdrant Cloud or Bedrock experiences transient downtime or returns zero matching documents above the confidence threshold.
-* Use IAM policy restrictions and API Gateway throttling to immediately halt traffic spikes if anomalous usage is detected.
+The Lambda function runs Python. We adjust memory and timeouts based on how long Bedrock calls take, then configure CORS and request limits in API Gateway. Amplify deploys the website automatically when the team updates the source code.
 
-### 8. Expected Outcomes
-#### Technical Improvements
-* Replaces slow manual document searching with instant, semantic Vietnamese legal Q&A backed by verifiable source references.
-* Delivers a fully serverless, zero-maintenance cloud architecture capable of scaling seamlessly as the organization adds new legal documents and users.
+Users can rate each answer and leave a comment. The dashboard shows query volume, satisfaction ratings and the most frequently consulted documents. This helps us decide which answers to review.
 
-#### Long-Term Value
-* Establishes a reusable, extensible enterprise RAG blueprint on AWS that can be expanded to additional internal knowledge domains (IT support, onboarding, financial policies) in future iterations.
+### 5. Twelve-week plan
+
+| Period | Main tasks | Expected result |
+|---|---|---|
+| Weeks 1–4 | Practice with VPC, IAM, EC2 and S3. Identify search needs and compare models that support Vietnamese. | System diagram and sample documents |
+| Weeks 5–7 | Clean the documents, split them by provision and index them in Qdrant. | A prototype that retrieves sources and answers questions |
+| Weeks 8–10 | Connect Bedrock, Lambda, API Gateway, Amplify and Supabase. Check citations and test the feedback flow. | A web app with sign-in, question answering and ratings |
+| Weeks 11–12 | Test concurrent requests, review permissions and prepare the demo. | Source code, operating instructions and handover documents |
+
+### 6. Estimated costs
+
+For about **10,000 questions per month**, we estimate that the prototype will cost **$2.54–$3.54 per month**, or **$30.48–$42.48 per year** at the same level of use.
+
+| Service | Estimated monthly cost (USD) | Assumption |
+|---|---:|---|
+| AWS Amplify Hosting and CloudFront | 0.50 | Builds, hosting and data transfer |
+| Amazon Route 53 | 0.50 | One hosted zone |
+| Amazon API Gateway | 0.04 | About 10,000 REST API requests |
+| AWS Lambda | 0.00 | Requests and compute time stay within the free allowance |
+| Amazon Bedrock | 1.50–2.50 | Volume of text processed by Titan and Nova Lite |
+| Amazon CloudWatch | 0.00 | Logs and metrics stay within the free allowance |
+| Qdrant Cloud and Supabase PostgreSQL | 0.00 | The prototype fits within the free plans |
+
+Actual costs depend on query volume, the length of the passages sent to the model and each service’s remaining allowance. We can adjust our assumptions in the [AWS Pricing Calculator](https://calculator.aws/).
+
+### 7. Risks and responses
+
+| Risk | Likelihood | Impact | How we plan to respond |
+|---|---|---|---|
+| Incorrect answer or citation | Medium | High | Apply a similarity threshold, instruct Nova Lite to use only retrieved passages and show the source. Refer users to HR or the legal team when evidence is insufficient. |
+| Slow responses from Bedrock or Qdrant | Low | Medium | Limit passage length, make asynchronous calls and set timeouts. If a retry fails, notify the user and check CloudWatch alerts. |
+| Unexpected spending | Low | Medium | Set AWS Budgets alerts, cap response length with `max_tokens` and limit requests through API Gateway. If needed, temporarily suspend access through IAM. |
+
+### 8. Expected outcomes
+
+We will check whether users can find the right clause when they phrase a question in different ways. For questions outside the collection, the app should explain that it lacks enough information to answer. We will also measure response times when several people use the app at once.
+
+If the approach works well, we can reuse the document processing steps for onboarding guides, IT support and internal finance policies.

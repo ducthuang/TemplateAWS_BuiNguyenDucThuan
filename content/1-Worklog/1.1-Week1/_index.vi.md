@@ -5,55 +5,37 @@ weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-### Mục tiêu tuần 1:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Mục tiêu
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 4   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 26/08/2026   | 26/08/2026      |
-| 5   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 27/08/2026   | 27/08/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 28/08/2026   | 28/08/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 2   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 31/08/2026   | 31/08/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 3   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 01/09/2026   | 01/09/2026      | <https://cloudjourney.awsstudygroup.com/> |
+Trong tuần đầu tại First Cloud AI Journey (FCAJ), tôi muốn tự tạo một máy chủ trên AWS và kiểm tra trạng thái máy bằng cả giao diện web lẫn dòng lệnh.
 
+### Công việc trong tuần
 
-### Kết quả đạt được tuần 1:
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 4 | Gặp các thành viên FCAJ và đọc nội quy thực tập. | 26/08/2026 | 26/08/2026 |  |
+| 5 | Tìm hiểu bốn nhóm dịch vụ AWS về tính toán, lưu trữ, mạng và cơ sở dữ liệu. | 27/08/2026 | 27/08/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 6 | Tạo tài khoản AWS Free Tier, làm quen với AWS Management Console và cài đặt AWS CLI. | 28/08/2026 | 28/08/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 2 | Tìm hiểu cách chọn loại máy EC2, ảnh máy ảo (AMI) và ổ đĩa EBS. Xem cách dùng SSH và Elastic IP. | 31/08/2026 | 31/08/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 3 | Khởi tạo máy EC2, kết nối qua SSH và gắn thêm ổ đĩa EBS. | 01/09/2026 | 01/09/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+Tôi đã kết nối được với máy EC2 qua SSH. Để làm quen với hai cách quản lý tài nguyên, tôi đối chiếu thông tin trên AWS Management Console với kết quả trả về từ AWS CLI.
 
-  ![Hình ảnh tài khoản AWS](accfree.jpg)
+![Tài khoản AWS Free Tier](accfree.jpg)
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+![Giao diện AWS Management Console](console.jpg)
 
-  ![Hình ảnh tài khoản AWS](console.jpg)
+Sau khi đặt vùng mặc định, tôi dùng AWS CLI để kiểm tra tài khoản, liệt kê các vùng, xem máy EC2 đang chạy và quản lý cặp khóa.
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-  ![Hình ảnh tài khoản AWS](caidatvacauhinh.jpg)
+![Cấu hình AWS CLI trên máy](caidatvacauhinh.jpg)
 
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
+![Kết quả kiểm tra dịch vụ bằng AWS CLI](dichvu.jpg)
 
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-  ![Hình ảnh tài khoản AWS](dichvu.jpg)
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-  ![Hình ảnh tài khoản AWS](dongboweb.jpg)
-  ![Hình ảnh tài khoản AWS](dongbocmd.jpg)
-* ...
+**Cùng một tài nguyên trên hai giao diện**
+
+![Tài nguyên trên AWS Management Console](dongboweb.jpg)
+
+![Tài nguyên tương ứng trong AWS CLI](dongbocmd.jpg)

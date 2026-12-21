@@ -5,55 +5,37 @@ weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-### Week 1 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### Goal
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 4   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/26/2026 | 08/26/2026      |
-| 5   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/27/2026 | 08/27/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/28/2026 | 08/28/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 2   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/31/2026 | 08/31/2026      | <https://cloudjourney.awsstudygroup.com/> |
-| 3   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 09/01/2026 | 09/01/2026      | <https://cloudjourney.awsstudygroup.com/> |
+I started the internship by meeting the First Cloud AI Journey (FCAJ) team. My first goal was to launch a server on AWS and check it from both the web console and the command line.
 
+### Work this week
 
-### Week 1 Achievements:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 4 | Met the FCAJ team and reviewed the internship guidelines. | 08/26/2026 | 08/26/2026 |  |
+| 5 | Explored AWS services for compute, storage, networking and databases. | 08/27/2026 | 08/27/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 6 | Set up an AWS Free Tier account, explored the AWS Management Console and installed the AWS CLI. | 08/28/2026 | 08/28/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 2 | Reviewed EC2 instance types, Amazon Machine Images (AMIs), EBS volumes, SSH access and Elastic IP addresses. | 08/31/2026 | 08/31/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| 3 | Launched an EC2 instance, connected over SSH and attached an EBS volume. | 09/01/2026 | 09/01/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Results
 
-* Successfully created and configured an AWS Free Tier account.
+I connected to the EC2 instance over SSH. To get familiar with both tools, I compared the details in the AWS Management Console with the output from the AWS CLI.
 
-  ![AWS Account Screenshot](accfree.jpg)
+![AWS Free Tier account](accfree.jpg)
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
+![AWS Management Console](console.jpg)
 
-  ![AWS Console Screenshot](console.jpg)
+After setting the default region, I used the AWS CLI to check my account, list regions, inspect running EC2 instances and manage key pairs.
 
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-  ![AWS CLI Installation and Configuration](caidatvacauhinh.jpg)
+![Local AWS CLI configuration](caidatvacauhinh.jpg)
 
-* Used AWS CLI to perform basic operations such as:
+![Checking services with the AWS CLI](dichvu.jpg)
 
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-  ![AWS CLI Services Check](dichvu.jpg)
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-  ![Web Console Sync](dongboweb.jpg)
-  ![CLI Sync](dongbocmd.jpg)
-* ...
+**The same resource in both tools**
+
+![Resources in the AWS console](dongboweb.jpg)
+
+![The same resources in the AWS CLI](dongbocmd.jpg)

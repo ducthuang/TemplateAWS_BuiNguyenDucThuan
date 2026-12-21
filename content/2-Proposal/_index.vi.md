@@ -6,98 +6,83 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# LegalAI: Nền tảng Tra cứu Thông tin Pháp lý & Nhân sự Ứng dụng RAG
-## Giải pháp AWS Serverless cho bài toán Truy xuất Văn bản Pháp luật Tiếng Việt Chính xác
+# LegalAI – Tra cứu văn bản pháp luật và quy định nhân sự
 
-### 1. Tóm tắt điều hành
-**LegalAI** là nền tảng trợ lý ảo thông minh hỗ trợ tra cứu thông tin pháp lý và quy định nhân sự nội bộ, được phát triển trong khuôn khổ chương trình thực tập **AWS First Cloud AI Journey**. Nhằm khắc phục hạn chế của việc tra cứu thủ công trên khối lượng lớn văn bản pháp luật tiếng Việt, hệ thống kết hợp kiến trúc **Retrieval-Augmented Generation (RAG)** với hạ tầng điện toán đám mây phi máy chủ (Serverless) trên AWS. Thông qua sự phối hợp giữa **AWS Amplify**, **Amazon API Gateway**, **AWS Lambda**, **Amazon Bedrock** (**Titan Text Embeddings V2** và **Amazon Nova Lite**) cùng **Qdrant Cloud** và **Supabase PostgreSQL**, LegalAI mang lại câu trả lời nhanh chóng, bám sát ngữ cảnh, kèm trích dẫn nguồn minh bạch với chi phí vận hành tối ưu.
+### 1. Ý tưởng dự án
 
-### 2. Tuyên bố vấn đề
-#### Vấn đề hiện tại
-Nhân sự, bộ phận hành chính và pháp chế thường mất nhiều thời gian để tìm kiếm thủ công trong hàng trăm trang văn bản luật, bộ luật lao động và quy chế nội bộ (lưu trữ rời rạc dưới dạng PDF, Word, TXT) khi cần giải đáp các tình huống nghiệp vụ. Các công cụ tìm kiếm từ khóa truyền thống không hiểu được ngữ nghĩa câu hỏi, trong khi các mô hình ngôn ngữ lớn (LLM) thuần túy dễ gặp hiện tượng ảo giác thông tin (hallucination), thiếu cập nhật văn bản mới và không thể trích dẫn chính xác điều khoản gốc.
+Khi nhân viên hỏi “Tôi cần gửi đơn nghỉ phép ở đâu?”, câu trả lời hữu ích nhất là chỉ rõ nơi nộp đơn và dẫn đến quy định tương ứng. Đó là cách nhóm tôi muốn **LegalAI** hỗ trợ người dùng trong dự án thực tập **AWS First Cloud AI Journey**.
 
-#### Giải pháp
-LegalAI giải quyết bài toán trên bằng kiến trúc RAG chuẩn hóa triển khai trên nền tảng AWS:
-* **Giao diện Web & Định tuyến**: Ứng dụng web triển khai trên **AWS Amplify Hosting** (tích hợp CDN **Amazon CloudFront**) và định tuyến tên miền riêng thông qua **Amazon Route 53**.
-* **Xác thực & Lưu trữ dữ liệu người dùng**: Quản lý thông tin người dùng, lịch sử hội thoại và metadata trên **Supabase PostgreSQL**, kết hợp xác thực bảo mật qua **OTP Email**.
-* **Điều phối RAG Serverless**: Yêu cầu hỏi đáp từ người dùng đi qua **Amazon API Gateway (REST API)** tới **AWS Lambda**. Tại đây, Lambda gọi **Amazon Bedrock (Titan Text Embeddings V2)** để tạo vector truy vấn, tìm kiếm các đoạn văn bản pháp lý liên quan nhất từ **Qdrant Cloud Vector Database**, sau đó gửi ngữ cảnh kèm câu hỏi tới **Amazon Bedrock (Nova Lite)** để tổng hợp câu trả lời có trích dẫn.
-* **Bảo mật & Giám sát**: Phân quyền chặt chẽ bằng **AWS IAM** và theo dõi nhật ký hoạt động, hiệu năng thông qua **Amazon CloudWatch**.
+Người dùng đặt câu hỏi bằng tiếng Việt. LegalAI tìm đoạn văn bản liên quan rồi dùng đoạn đó để soạn câu trả lời. Cách kết hợp tìm kiếm và tạo câu trả lời này gọi là **Retrieval-Augmented Generation (RAG)**.
 
-#### Lợi ích và Hoàn vốn đầu tư (ROI)
-* **Độ chính xác và tin cậy cao**: Mọi câu trả lời đều bám sát văn bản gốc và đính kèm trích dẫn cụ thể (Tên văn bản, Chương, Điều, Khoản), loại bỏ tình trạng suy diễn sai lệch.
-* **Tối ưu hiệu suất làm việc**: Rút ngắn thời gian tra cứu quy định pháp lý từ hàng giờ xuống chỉ còn vài giây.
-* **Chi phí vận hành tối ưu**: Kiến trúc Serverless tính phí theo lượt sử dụng thực tế (Pay-as-you-go) giúp duy trì chi phí hạ tầng ở mức rất thấp (khoảng 2,5 – 3,5 USD/tháng ở quy mô thử nghiệm và sử dụng nội bộ), không tốn chi phí duy trì máy chủ nhàn rỗi.
+### 2. Vì sao cần LegalAI?
 
-### 3. Kiến trúc giải pháp
-Hệ thống áp dụng kiến trúc AWS Serverless hướng sự kiện (event-driven), tách biệt rõ ràng giữa tầng giao diện, tầng xác thực/lưu trữ hội thoại và tầng xử lý truy hồi AI. Luồng hoạt động tổng thể được minh họa qua sơ đồ dưới đây:
+Văn bản pháp luật và quy định nội bộ thường nằm rải rác trong các tệp PDF, Word và TXT. Người hỏi có thể dùng cụm từ “xin nghỉ” trong khi tài liệu ghi “đề nghị nghỉ phép”. Nếu chỉ tìm theo đúng từ khóa, người đọc dễ bỏ sót đoạn cần xem.
 
-![Kiến trúc hệ thống LegalAI](/images/2-Proposal/legalai_architecture.png)
+Nhóm đề xuất tìm theo nghĩa của câu hỏi. Bên dưới câu trả lời, người dùng có thể xem tên văn bản, chương, điều và khoản để kiểm tra nội dung. Nếu tài liệu chưa đủ căn cứ, ứng dụng sẽ báo rõ để người dùng hỏi lại bộ phận nhân sự hoặc pháp chế.
 
-#### Các dịch vụ AWS sử dụng
-* **Amazon Route 53**: Quản lý phân giải tên miền cho hệ thống (`legalai.id.vn`).
-* **AWS Amplify Hosting & Amazon CloudFront**: Tự động build, triển khai giao diện web và phân phối nội dung tốc độ cao qua mạng lưới CDN kèm chứng chỉ bảo mật SSL/TLS.
-* **Amazon API Gateway**: Cung cấp cổng giao tiếp `RAG REST API` an toàn kết nối giao diện web với tầng xử lý backend.
-* **AWS Lambda**: Đóng vai trò điều phối trung tâm của luồng RAG — tiếp nhận câu hỏi, gọi mô hình embedding, truy vấn Qdrant Cloud và gọi mô hình sinh câu trả lời.
-* **Amazon Bedrock**: Cung cấp các mô hình AI nền tảng dạng Serverless, bao gồm **Titan Text Embeddings V2** để mã hóa vector ngữ nghĩa và **Amazon Nova Lite** để sinh câu trả lời tiếng Việt nhanh, chuẩn xác.
-* **AWS IAM**: Thiết lập quyền thực thi (Execution Permissions) cho Lambda theo nguyên tắc đặc quyền tối thiểu khi giao tiếp với Bedrock và CloudWatch.
-* **Amazon CloudWatch**: Ghi nhận log thực thi, giám sát độ trễ API và cảnh báo lỗi hệ thống.
+### 3. Kiến trúc hệ thống
 
-#### Thành phần bổ trợ bên ngoài
-* **Qdrant Cloud Vector Database**: Lưu trữ vector embedding và payload metadata pháp lý phục vụ tìm kiếm tương đồng ngữ nghĩa (Cosine Similarity) tốc độ cao.
-* **Supabase PostgreSQL**: Lưu trữ dữ liệu tài khoản người dùng, lịch sử phiên trò chuyện (Conversations) và thông tin đánh giá phản hồi.
-* **OTP Email Service**: Gửi mã xác thực một lần (OTP) qua email phục vụ quy trình đăng ký và đăng nhập an toàn.
+![Kiến trúc hệ thống LegalAI](sodokientruclegalai.png)
 
-### 4. Triển khai kỹ thuật
-#### Các giai đoạn triển khai
-Dự án được triển khai theo 4 giai đoạn chính xuyên suốt 12 tuần thực tập:
-1. **Phân tích yêu cầu & Thiết kế kiến trúc (Tuần 2–4)**: Khảo sát bài toán tra cứu pháp lý, đánh giá các mô hình Embedding/LLM hỗ trợ tiếng Việt và thiết kế kiến trúc AWS Serverless kết hợp Qdrant.
-2. **Tiền xử lý dữ liệu & Lập chỉ mục Vector (Tuần 5–7)**: Trích xuất, làm sạch dữ liệu từ PDF, Word, TXT sang Markdown chuẩn hóa; phân đoạn văn bản theo cấu trúc Điều/Khoản kèm metadata và nạp vector vào Qdrant.
-3. **Tích hợp Cloud & Tối ưu hóa RAG (Tuần 8–10)**: Chuyển đổi lõi AI sang **Amazon Bedrock** (Titan Embeddings V2 & Nova Lite), kết nối Lambda với Qdrant Cloud và API Gateway, tích hợp Amplify Hosting, Supabase PostgreSQL và hoàn thiện tính năng phản hồi/thống kê quản trị.
-4. **Kiểm thử, Bảo mật & Bàn giao (Tuần 11–12)**: Kiểm thử chịu tải đồng thời, rà soát bảo mật IAM và API Keys, hoàn thiện tài liệu kỹ thuật và báo cáo nghiệm thu sản phẩm.
+#### Từ lúc mở trang đến khi nhận câu trả lời
 
-#### Yêu cầu kỹ thuật
-* **Pipeline xử lý dữ liệu**: Ngôn ngữ Python (`PyMuPDF`, `python-docx`, `boto3`, `qdrant-client`) phục vụ làm sạch văn bản, bóc tách metadata tự động và đồng bộ vector.
-* **Backend Serverless**: Môi trường thực thi AWS Lambda (Python) tối ưu cấu hình bộ nhớ và thời gian chờ cho các tác vụ gọi Bedrock API, kết nối qua API Gateway có cấu hình CORS và giới hạn lưu lượng (Throttling).
-* **Frontend & Cơ sở dữ liệu**: Ứng dụng web triển khai qua quy trình CI/CD của AWS Amplify, kết nối trực tiếp với Supabase PostgreSQL để quản lý phiên hội thoại và xác thực OTP Email.
+1. Người dùng truy cập `legalai.id.vn`. **Amazon Route 53** quản lý tên miền. **AWS Amplify Hosting** triển khai giao diện và **Amazon CloudFront** phân phối nội dung qua HTTPS.
+2. Người dùng đăng nhập bằng mã dùng một lần (OTP) gửi qua email. **Supabase PostgreSQL** lưu thông tin tài khoản, lịch sử hội thoại và đánh giá.
+3. **Amazon API Gateway** nhận câu hỏi qua REST API và chuyển đến **AWS Lambda**. Lambda gọi **Titan Text Embeddings V2** trên **Amazon Bedrock** để chuyển câu hỏi thành vector.
+4. **Qdrant Cloud** so sánh vector của câu hỏi với vector của từng đoạn tài liệu theo độ tương đồng cosine. Kết quả trả về gồm các đoạn gần nghĩa và thông tin nguồn.
+5. Lambda gửi câu hỏi và các đoạn đã chọn cho **Amazon Nova Lite** trên Bedrock. Giao diện hiển thị câu trả lời kèm nguồn để người đọc đối chiếu.
 
-### 5. Lộ trình & Mốc triển khai
-* **Tháng 1 (Tuần 1–4)**: Làm quen hạ tầng AWS cốt lõi (VPC, IAM, EC2, S3), khởi động dự án **LegalAI** và nghiên cứu chuyên sâu kiến trúc LLM/RAG.
-* **Tháng 2 (Tuần 5–8)**: Làm sạch dữ liệu luật sang Markdown, xây dựng bộ phân đoạn văn bản theo Điều/Khoản kèm metadata, thiết lập Qdrant và tích hợp Amazon Bedrock.
-* **Tháng 3 (Tuần 9–12)**: Vận hành chính thức Titan Embeddings V2 & Nova Lite, tích hợp hoàn chỉnh Amplify + Route 53 + API Gateway, kiểm soát chất lượng câu trả lời, kiểm thử tải và bảo vệ kết quả dự án.
+Nhóm dùng **AWS IAM** để giới hạn quyền của Lambda theo từng tác vụ. Khi ứng dụng phản hồi chậm hoặc gặp lỗi, nhóm xem nhật ký và thời gian xử lý trên **Amazon CloudWatch**.
 
-### 6. Ước tính ngân sách
-Chi tiết ước tính chi phí có thể tham khảo trên [AWS Pricing Calculator](https://calculator.aws/) hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).
+### 4. Cách triển khai
 
-#### Chi phí hạ tầng dự kiến hàng tháng (Mức tải thử nghiệm & sử dụng nội bộ)
-* **AWS Amplify Hosting & CloudFront**: ~0,50 USD/tháng (chi phí build, lưu trữ tĩnh và truyền tải dữ liệu).
-* **Amazon Route 53**: 0,50 USD/tháng (1 Hosted Zone).
-* **Amazon API Gateway (REST API)**: ~0,04 USD/tháng (~10.000 lượt gọi API).
-* **AWS Lambda**: 0,00 USD/tháng (nằm trong hạn mức Free Tier: 1 triệu request và 400.000 GB-giây/tháng).
-* **Amazon Bedrock (Titan Embeddings V2 & Nova Lite)**: ~1,50 – 2,50 USD/tháng (tính phí theo lượng token thực tế cho khoảng 10.000 lượt truy vấn).
-* **Amazon CloudWatch**: 0,00 USD/tháng (nằm trong hạn mức Free Tier cho log và chỉ số cơ bản).
-* **Qdrant Cloud & Supabase PostgreSQL**: 0,00 USD/tháng (sử dụng gói Free Tier đáp ứng tốt quy mô đồ án và thử nghiệm).
+#### Chuẩn bị tài liệu
 
-**Tổng chi phí ước tính**: **~2,54 – 3,54 USD/tháng** (~30,48 – 42,48 USD/12 tháng).
+Nhóm dùng Python với `PyMuPDF` và `python-docx` để đọc PDF và Word, sau đó chuyển nội dung cùng các tệp TXT sang Markdown. Chương trình bỏ phần đầu trang lặp lại, tách văn bản theo điều, khoản và giữ thông tin nguồn cho mỗi đoạn.
 
-### 7. Đánh giá rủi ro
-#### Ma trận rủi ro
-* **Ảo giác thông tin (Hallucination) hoặc trích dẫn sai điều khoản**: Ảnh hưởng cao, xác suất trung bình.
-* **Độ trễ mạng hoặc timeout khi gọi dịch vụ đám mây (Bedrock / Qdrant Cloud)**: Ảnh hưởng trung bình, xác suất thấp.
-* **Phát sinh chi phí token ngoài dự kiến**: Ảnh hưởng trung bình, xác suất thấp.
+Nhóm gọi Titan qua `boto3` để tạo vector, sau đó dùng `qdrant-client` để ghi dữ liệu vào Qdrant Cloud. Khi một quy định thay đổi, nhóm có thể cập nhật các đoạn liên quan và lập lại chỉ mục.
 
-#### Chiến lược giảm thiểu
-* **Kiểm soát độ chính xác**: Thiết lập System Prompt chặt chẽ yêu cầu Nova Lite *chỉ* trả lời dựa trên ngữ cảnh được cung cấp, áp dụng ngưỡng lọc điểm tương đồng (Score Threshold) và đính kèm metadata trích dẫn cho mọi đoạn văn bản.
-* **Tối ưu độ trễ**: Áp dụng xử lý bất đồng bộ (Async) trong Lambda, tối ưu kích thước chunk để tiết kiệm token đầu vào và cấu hình cơ chế retry kết hợp giám sát qua CloudWatch.
-* **Kiểm soát ngân sách**: Thiết lập cảnh báo chi tiêu qua **AWS Budgets**, giới hạn tần suất truy cập (Rate Limiting) trên API Gateway và giới hạn số token đầu ra (`max_tokens`).
+#### Kết nối ứng dụng
 
-#### Kế hoạch dự phòng
-* Hiển thị thông báo từ chối trả lời an toàn và hướng dẫn người dùng liên hệ trực tiếp bộ phận Pháp chế/Nhân sự khi hệ thống không tìm thấy văn bản đạt ngưỡng tin cậy hoặc khi dịch vụ API tạm gián đoạn.
-* Sử dụng phân quyền IAM và cơ chế khóa lưu lượng trên API Gateway để ngắt ngay các truy cập bất thường gây tăng đột biến chi phí.
+Phần xử lý trên Lambda dùng Python. Nhóm điều chỉnh bộ nhớ và thời gian chờ theo thời gian gọi Bedrock, sau đó cấu hình CORS và giới hạn tần suất yêu cầu trên API Gateway. Amplify tự động triển khai giao diện khi nhóm cập nhật mã nguồn.
 
-### 8. Kết quả kỳ vọng
-#### Cải tiến kỹ thuật
-* Thay thế hoàn toàn quy trình tìm kiếm văn bản thủ công bằng hệ thống hỏi đáp ngữ nghĩa tiếng Việt tức thì, có trích dẫn căn cứ pháp lý rõ ràng.
-* Xây dựng thành công kiến trúc Serverless tự động mở rộng, không tốn công sức quản trị máy chủ vật lý khi bổ sung thêm kho văn bản mới.
+Sau mỗi câu trả lời, người dùng có thể đánh giá và gửi góp ý. Trang quản trị tổng hợp số lượt hỏi, tỷ lệ hài lòng và những tài liệu được tra cứu nhiều để nhóm chọn nội dung cần kiểm tra lại.
 
-#### Giá trị dài hạn
-* Tạo ra khung giải pháp RAG chuẩn hóa trên nền tảng AWS, dễ dàng nhân rộng và tái sử dụng cho các bài toán tra cứu tri thức nội bộ khác của doanh nghiệp (hỗ trợ kỹ thuật IT, quy trình đào tạo nhân sự mới, chính sách tài chính) trong tương lai.
+### 5. Kế hoạch 12 tuần
+
+| Thời gian | Công việc chính | Kết quả dự kiến |
+|---|---|---|
+| Tuần 1–4 | Thực hành VPC, IAM, EC2 và S3. Xác định nhu cầu tra cứu và so sánh các mô hình hỗ trợ tiếng Việt. | Sơ đồ hệ thống và bộ tài liệu mẫu |
+| Tuần 5–7 | Làm sạch tài liệu, chia theo điều khoản và lập chỉ mục trên Qdrant. | Bản thử nghiệm tìm nguồn và trả lời câu hỏi |
+| Tuần 8–10 | Tích hợp Bedrock, Lambda, API Gateway, Amplify và Supabase. Kiểm tra trích dẫn và luồng phản hồi. | Ứng dụng web có đăng nhập, hỏi đáp và đánh giá |
+| Tuần 11–12 | Thử tải đồng thời, rà soát quyền truy cập và chuẩn bị buổi trình diễn. | Mã nguồn, hướng dẫn vận hành và tài liệu bàn giao |
+
+### 6. Dự toán chi phí
+
+Với khoảng **10.000 lượt hỏi mỗi tháng**, nhóm ước tính chi phí thử nghiệm là **2,54–3,54 USD/tháng**, tương đương **30,48–42,48 USD/năm** nếu mức sử dụng không đổi.
+
+| Dịch vụ | Chi phí dự kiến mỗi tháng (USD) | Cơ sở ước tính |
+|---|---:|---|
+| AWS Amplify Hosting và CloudFront | 0,50 | Triển khai, lưu trữ và truyền dữ liệu |
+| Amazon Route 53 | 0,50 | Một hosted zone |
+| Amazon API Gateway | 0,04 | Khoảng 10.000 yêu cầu REST API |
+| AWS Lambda | 0,00 | Giả định số lần gọi và thời gian chạy nằm trong hạn mức miễn phí |
+| Amazon Bedrock | 1,50–2,50 | Lượng văn bản Titan và Nova Lite xử lý |
+| Amazon CloudWatch | 0,00 | Giả định nhật ký và chỉ số nằm trong hạn mức miễn phí |
+| Qdrant Cloud và Supabase PostgreSQL | 0,00 | Giả định dùng gói miễn phí cho bản thử nghiệm |
+
+Chi phí thực tế phụ thuộc vào số lượt hỏi, độ dài tài liệu gửi cho mô hình và hạn mức còn lại của từng dịch vụ. Nhóm có thể điều chỉnh các giả định trên [AWS Pricing Calculator](https://calculator.aws/).
+
+### 7. Rủi ro và cách xử lý
+
+| Rủi ro | Khả năng xảy ra | Mức ảnh hưởng | Cách xử lý |
+|---|---|---|---|
+| Trả lời sai hoặc trích nhầm điều khoản | Trung bình | Cao | Lọc theo điểm tương đồng, yêu cầu Nova Lite chỉ dùng các đoạn đã tìm được và hiển thị nguồn. Khi thiếu căn cứ, hướng người dùng tới nhân sự hoặc pháp chế. |
+| Bedrock hoặc Qdrant phản hồi chậm | Thấp | Trung bình | Giới hạn độ dài đoạn, gọi bất đồng bộ và đặt thời gian chờ. Nếu thử lại vẫn thất bại, báo cho người dùng và kiểm tra cảnh báo CloudWatch. |
+| Chi phí tăng bất thường | Thấp | Trung bình | Đặt cảnh báo AWS Budgets, giới hạn độ dài câu trả lời bằng `max_tokens` và số yêu cầu qua API Gateway. Khi cần, tạm ngừng quyền gọi dịch vụ bằng IAM. |
+
+### 8. Kết quả mong đợi
+
+Nhóm sẽ kiểm tra liệu người dùng có tìm được đúng điều khoản khi diễn đạt câu hỏi theo nhiều cách khác nhau hay không. Với câu hỏi nằm ngoài kho tài liệu, tiêu chí đạt là ứng dụng báo thiếu căn cứ. Nhóm cũng sẽ theo dõi thời gian chờ khi nhiều người cùng truy cập.
+
+Nếu cách làm này phù hợp, nhóm có thể dùng lại quy trình xử lý tài liệu cho hướng dẫn nhân viên mới, hỗ trợ kỹ thuật và quy định tài chính nội bộ.

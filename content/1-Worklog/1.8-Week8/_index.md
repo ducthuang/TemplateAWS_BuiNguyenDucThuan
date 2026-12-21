@@ -6,27 +6,20 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-### Week 8 Objectives:
+### Goal
 
-* Review and optimize the core RAG pipeline performance, and research the **Amazon Bedrock** service.
-* Coordinate with the Backend team to configure the AWS deployment environment and establish connectivity with **Qdrant Cloud**.
+Some long questions brought back unrelated passages in the first prototype. I reviewed the search step and worked with the backend team to prepare for deployment on AWS.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                    | Start Date | Completion Date | Reference Material                       |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ---------------------------------------- |
-| 2   | - Evaluate limitations of the initial RAG pipeline (response latency, context noise on complex queries) and refactor core processing modules <br>                                                       | 11/02/2026 | 11/02/2026      | GitHub Repository                        |
-| 3   | - Research **Amazon Bedrock**: <br>&emsp; + Serverless Foundation Models architecture <br>&emsp; + Enable Model Access and invoke APIs via AWS SDK (`boto3`) <br>                                       | 11/03/2026 | 11/04/2026      | <https://docs.aws.amazon.com/bedrock/>   |
-| 4   | - Benchmark available foundation models on Amazon Bedrock suited to project cost and latency targets (Amazon Titan and Amazon Nova model families) <br>                                                 | 11/05/2026 | 11/05/2026      | AWS Bedrock Console                      |
-| 5   | - Collaborate with Backend teammates to provision the AWS deployment environment and configure IAM Policies for secure Amazon Bedrock invocation <br>                                                   | 11/06/2026 | 11/06/2026      | AWS IAM & Bedrock Docs                   |
-| 6   | - Configure production connectivity from the Backend service to **Qdrant Cloud** (manage API Keys, Cluster URL, and verify query latency) <br>                                                          | 11/07/2026 | 11/08/2026      | Qdrant Cloud Console                     |
+### Work this week
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | Reviewed response times and the passages retrieved for long questions, then revised the processing code. | 11/02/2026 | 11/02/2026 | GitHub Repository |
+| 3 | Looked into model access and how to call Amazon Bedrock with `boto3`. | 11/03/2026 | 11/04/2026 | <https://docs.aws.amazon.com/bedrock/> |
+| 4 | Compared Amazon Titan and Amazon Nova models on cost, speed and support for Vietnamese. | 11/05/2026 | 11/05/2026 | AWS Bedrock Console |
+| 5 | Helped set up the AWS environment and configure IAM permissions for Bedrock calls. | 11/06/2026 | 11/06/2026 | AWS IAM & Bedrock Docs |
+| 6 | Configured the Qdrant Cloud cluster URL and API key, then measured query latency from the backend. | 11/07/2026 | 11/08/2026 | Qdrant Cloud Console |
 
-### Week 8 Achievements:
+### Results
 
-* Refactored and streamlined the initial RAG processing code to reduce latency and improve maintainability before migrating to managed cloud AI services.
-
-* Mastered the architecture and integration workflow of **Amazon Bedrock** using the AWS SDK (`boto3`):
-  * Configured Model Access permissions and IAM Policies adhering to least-privilege security
-  * Selected **Amazon Titan** and **Amazon Nova** models as the optimal balance of Vietnamese comprehension, speed, and cost
-
-* Successfully established and verified network connectivity between the AWS-hosted Backend environment and **Qdrant Cloud**, preparing the infrastructure for full cloud AI integration[cite: 1, 2].
+The revised prototype responded faster, and the backend on AWS could query Qdrant Cloud. We chose Titan for embeddings and Nova for answer generation in the next round of work.

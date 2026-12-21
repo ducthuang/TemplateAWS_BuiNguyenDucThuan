@@ -6,27 +6,20 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-### Mục tiêu tuần 6:
+### Mục tiêu
 
-* Nghiên cứu và tối ưu chiến lược phân đoạn văn bản (Chunking) cho văn bản pháp lý có cấu trúc.
-* Thiết kế cấu trúc Metadata chuẩn hóa nhằm nâng cao độ chính xác khi lọc dữ liệu và trích dẫn nguồn.
+Nếu cắt theo số ký tự, một quy định có thể nằm ở hai đoạn khác nhau. Tôi thử các cách chia văn bản để mỗi đoạn vẫn đủ nghĩa khi người đọc xem riêng.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                                  | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------- |
-| 2   | - Nghiên cứu các phương pháp Chunking: <br>&emsp; + Fixed-size Chunking <br>&emsp; + Recursive Character Splitting <br>&emsp; + Semantic / Structure-aware Chunking theo Điều/Khoản <br>                   | 05/10/2026   | 05/10/2026      | LangChain / LlamaIndex Docs   |
-| 3   | - Thử nghiệm thông số `chunk_size` và `chunk_overlap` để đảm bảo mỗi đoạn văn bản giữ trọn vẹn ngữ cảnh pháp lý <br>                                                                                       | 06/10/2026   | 06/10/2026      | Jupyter Notebook / Colab      |
-| 4   | - Thiết kế lược đồ Metadata cho từng chunk: <br>&emsp; + Tên văn bản, số hiệu, ngày ban hành <br>&emsp; + Chương, Điều, Khoản, tên file nguồn <br>                                                          | 07/10/2026   | 07/10/2026      | Tài liệu thiết kế hệ thống    |
-| 5   | - Xây dựng module tự động bóc tách metadata từ tiêu đề văn bản và gắn kèm vào từng đoạn chunk <br>                                                                                                         | 08/10/2026   | 09/10/2026      | GitHub Repository             |
-| 6   | - Đóng gói và kiểm tra bộ dữ liệu đã chunking kèm metadata hoàn chỉnh, sẵn sàng cho bước tạo Vector Embedding <br>                                                                                         | 10/10/2026   | 11/10/2026      | GitHub Repository             |
+### Công việc trong tuần
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | So sánh cách chia theo độ dài cố định, chia đệ quy và chia theo ranh giới điều, khoản. | 05/10/2026 | 05/10/2026 | LangChain / LlamaIndex Docs |
+| 3 | Điều chỉnh `chunk_size` và `chunk_overlap` rồi kiểm tra những câu nằm ở ranh giới hai đoạn. | 06/10/2026 | 06/10/2026 | Jupyter Notebook / Colab |
+| 4 | Chọn thông tin cần lưu cho mỗi đoạn gồm tên, số hiệu, ngày ban hành, chương, điều, khoản và tên tệp gốc. | 07/10/2026 | 07/10/2026 | Tài liệu thiết kế hệ thống |
+| 5 | Viết mã Python để đọc tiêu đề và tự động gắn thông tin nguồn vào từng đoạn. | 08/10/2026 | 09/10/2026 | GitHub Repository |
+| 6 | Kiểm tra các đoạn cùng thông tin đi kèm trước khi tạo vector. | 10/10/2026 | 11/10/2026 | GitHub Repository |
 
-### Kết quả đạt được tuần 6:
+### Kết quả
 
-* Xây dựng thành công bộ chia đoạn (Chunker) thông minh dựa trên cấu trúc văn bản pháp luật thay vì cắt cơ học gây đứt gãy ngữ nghĩa:
-  * Giữ trọn vẹn nội dung quy định của từng điều khoản trong mỗi đoạn văn bản
-  * Khắc phục tình trạng cắt ngang câu hoặc làm mất ngữ cảnh tham chiếu
-
-* Thiết kế và triển khai module tự động gắn đầy đủ Metadata chuẩn xác (Số hiệu văn bản, Chương, Điều, Khoản) phục vụ tính năng hiển thị trích dẫn nguồn minh bạch.
-
-* Đóng gói và kiểm chứng toàn bộ tập dữ liệu đã phân đoạn kèm metadata, sẵn sàng cho quy trình tạo Vector Embedding và nạp vào Qdrant.
+Tôi chọn cách tách theo điều và khoản để hạn chế cắt ngang câu. Khi xem một đoạn riêng lẻ, nhóm vẫn có thể lần lại đúng vị trí trong tệp gốc. Bộ dữ liệu đã sẵn sàng để nạp vào Qdrant.
